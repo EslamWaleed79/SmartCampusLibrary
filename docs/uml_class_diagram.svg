@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1120" width="1560" height="1120" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#334155"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .pkg-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .cls-name { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .cls-stereo { font-size: 10.5px; font-style: italic; fill: #475569; }
+      .cls-body { font-size: 10.5px; fill: #1e293b; font-family: Consolas, monospace; }
+      .rel-label { font-size: 10px; fill: #334155; font-weight: 600; }
+      .badge-text { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1560" height="1120" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="30" y="38" class="title">Smart Campus Library Services (Scenario A) - UML Class Diagram</text>
+  <text x="30" y="58" class="subtitle">CSE336s Software Design Patterns (Fall 2026) | MVC Boundaries + All Six Implemented Patterns (MVC, Strategy, Observer, State, Command, Iterator)</text>
+
+  <!-- Pattern Legend -->
+  <g transform="translate(970, 20)">
+    <rect x="0" y="0" width="560" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="10" y="11" width="76" height="22" rx="4" fill="#2563eb"/><text x="48" y="26" text-anchor="middle" class="badge-text">1. MVC</text>
+    <rect x="94" y="11" width="84" height="22" rx="4" fill="#0891b2"/><text x="136" y="26" text-anchor="middle" class="badge-text">2. Strategy</text>
+    <rect x="186" y="11" width="86" height="22" rx="4" fill="#db2777"/><text x="229" y="26" text-anchor="middle" class="badge-text">3. Observer</text>
+    <rect x="280" y="11" width="76" height="22" rx="4" fill="#7c3aed"/><text x="318" y="26" text-anchor="middle" class="badge-text">4. State</text>
+    <rect x="364" y="11" width="90" height="22" rx="4" fill="#d97706"/><text x="409" y="26" text-anchor="middle" class="badge-text">5. Command</text>
+    <rect x="462" y="11" width="88" height="22" rx="4" fill="#16a34a"/><text x="506" y="26" text-anchor="middle" class="badge-text">6. Iterator</text>
+  </g>
+
+  <!-- ==================== PACKAGE 1: MVC VIEW (Top Left) ==================== -->
+  <rect x="30" y="85" width="320" height="240" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="30" y="85" width="165" height="24" rx="4" fill="#2563eb"/>
+  <text x="112" y="101" text-anchor="middle" class="badge-text">MVC: VIEW (library.view)</text>
+
+  <!-- LibraryView Interface -->
+  <g transform="translate(50, 122)">
+    <rect width="280" height="110" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#1e40af"/>
+    <text x="140" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / MVC View&gt;&gt;</text>
+    <text x="140" y="30" text-anchor="middle" class="cls-name">LibraryView</text>
+    <text x="8" y="52" class="cls-body">+showCatalog(title, CatalogIterator)</text>
+    <text x="8" y="66" class="cls-body">+showMembers(Collection&lt;Member&gt;)</text>
+    <text x="8" y="80" class="cls-body">+showLoans(title, List&lt;Loan&gt;)</text>
+    <text x="8" y="94" class="cls-body">+showNotifications / showAuditLog()</text>
+  </g>
+
+  <!-- ConsoleLibraryView -->
+  <g transform="translate(75, 258)">
+    <rect width="230" height="52" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="230" y2="26" stroke="#1e40af"/>
+    <text x="115" y="18" text-anchor="middle" class="cls-name">ConsoleLibraryView</text>
+    <text x="8" y="42" class="cls-body">+showMenu(): void</text>
+  </g>
+  <line x1="190" y1="258" x2="190" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+
+  <!-- ==================== PACKAGE 2: MVC CONTROLLER (Top Center) ==================== -->
+  <rect x="380" y="85" width="380" height="240" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="380" y="85" width="210" height="24" rx="4" fill="#2563eb"/>
+  <text x="485" y="101" text-anchor="middle" class="badge-text">MVC: CONTROLLER (library.controller)</text>
+
+  <!-- LibraryController -->
+  <g transform="translate(400, 122)">
+    <rect width="340" height="188" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="340" y2="36" stroke="#1e40af"/>
+    <line x1="0" y1="84" x2="340" y2="84" stroke="#1e40af"/>
+    <text x="170" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;MVC Controller&gt;&gt;</text>
+    <text x="170" y="30" text-anchor="middle" class="cls-name">LibraryController</text>
+    <text x="8" y="51" class="cls-body">-model: LibraryService</text>
+    <text x="8" y="64" class="cls-body">-view: LibraryView</text>
+    <text x="8" y="77" class="cls-body">-commandManager: CommandManager</text>
+    <text x="8" y="99" class="cls-body">+borrowItem(memberId, itemId): CommandResult</text>
+    <text x="8" y="113" class="cls-body">+returnItem(itemId): CommandResult</text>
+    <text x="8" y="127" class="cls-body">+reserveItem(memberId, itemId): CommandResult</text>
+    <text x="8" y="141" class="cls-body">+cancelReservation(memberId, itemId)</text>
+    <text x="8" y="155" class="cls-body">+undoLastAction(): CommandResult</text>
+    <text x="8" y="169" class="cls-body">+changeMemberPolicy(memberId, policy)</text>
+    <text x="8" y="182" class="cls-body">+searchCatalog(keyword) / displayAll()</text>
+  </g>
+
+  <!-- Controller -> View -->
+  <line x1="400" y1="175" x2="330" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="365" y="168" text-anchor="middle" class="rel-label">updates</text>
+
+  <!-- ==================== PACKAGE 5: COMMAND (Top Right) ==================== -->
+  <rect x="790" y="85" width="740" height="240" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="790" y="85" width="230" height="24" rx="4" fill="#d97706"/>
+  <text x="905" y="101" text-anchor="middle" class="badge-text">5. COMMAND PATTERN (library.command)</text>
+
+  <!-- CommandManager -->
+  <g transform="translate(810, 122)">
+    <rect width="245" height="92" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="245" y2="36" stroke="#b45309"/>
+    <text x="122" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;Invoker&gt;&gt;</text>
+    <text x="122" y="30" text-anchor="middle" class="cls-name">CommandManager</text>
+    <text x="8" y="52" class="cls-body">-undoStack: Deque&lt;LibraryCommand&gt;</text>
+    <text x="8" y="66" class="cls-body">+executeCommand(cmd): CommandResult</text>
+    <text x="8" y="80" class="cls-body">+undoLastCommand(): CommandResult</text>
+  </g>
+
+  <!-- LibraryCommand -->
+  <g transform="translate(1110, 122)">
+    <rect width="235" height="84" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="235" y2="36" stroke="#b45309"/>
+    <text x="117" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / Command&gt;&gt;</text>
+    <text x="117" y="30" text-anchor="middle" class="cls-name">LibraryCommand</text>
+    <text x="8" y="52" class="cls-body">+execute(): CommandResult</text>
+    <text x="8" y="66" class="cls-body">+undo(): CommandResult</text>
+    <text x="8" y="79" class="cls-body">+getDescription(): String</text>
+  </g>
+
+  <!-- Concrete Commands -->
+  <g transform="translate(810, 250)">
+    <rect width="160" height="52" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <text x="80" y="20" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteCommand&gt;&gt;</text>
+    <text x="80" y="38" text-anchor="middle" class="cls-name">BorrowItemCommand</text>
+  </g>
+  <g transform="translate(985, 250)">
+    <rect width="160" height="52" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <text x="80" y="20" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteCommand&gt;&gt;</text>
+    <text x="80" y="38" text-anchor="middle" class="cls-name">ReturnItemCommand</text>
+  </g>
+  <g transform="translate(1160, 250)">
+    <rect width="160" height="52" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <text x="80" y="20" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteCommand&gt;&gt;</text>
+    <text x="80" y="38" text-anchor="middle" class="cls-name">ReserveItemCommand</text>
+  </g>
+  <g transform="translate(1335, 250)">
+    <rect width="180" height="52" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <text x="90" y="20" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteCommand&gt;&gt;</text>
+    <text x="90" y="38" text-anchor="middle" class="cls-name">CancelReservationCmd</text>
+  </g>
+
+  <!-- Command relationships -->
+  <line x1="740" y1="168" x2="810" y2="168" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="775" y="160" text-anchor="middle" class="rel-label">invokes</text>
+  <line x1="1055" y1="164" x2="1110" y2="164" stroke="#334155" stroke-width="1.4" marker-start="url(#aggr)" marker-end="url(#arrow)"/>
+  <path d="M 890 250 L 890 228 L 1227 228 L 1227 206" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+  <path d="M 1065 250 L 1065 228" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 1240 250 L 1240 228" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 1425 250 L 1425 228 L 1227 228" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- ==================== MVC: MODEL (Middle Core) ==================== -->
+  <rect x="30" y="365" width="1020" height="345" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"/>
+  <rect x="30" y="365" width="235" height="24" rx="4" fill="#2563eb"/>
+  <text x="147" y="381" text-anchor="middle" class="badge-text">MVC: MODEL (library.model)</text>
+
+  <!-- LibraryService -->
+  <g transform="translate(390, 405)">
+    <rect width="340" height="175" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.6"/>
+    <line x1="0" y1="36" x2="340" y2="36" stroke="#1e40af"/>
+    <line x1="0" y1="88" x2="340" y2="88" stroke="#1e40af"/>
+    <text x="170" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;MVC Model / Subject / Receiver&gt;&gt;</text>
+    <text x="170" y="30" text-anchor="middle" class="cls-name">LibraryService</text>
+    <text x="8" y="51" class="cls-body">-catalog: LibraryCatalog</text>
+    <text x="8" y="64" class="cls-body">-members: Map&lt;String, Member&gt;</text>
+    <text x="8" y="77" class="cls-body">-observers: List&lt;LibraryObserver&gt;</text>
+    <text x="8" y="103" class="cls-body">+borrowItem(memberId, itemId): Loan</text>
+    <text x="8" y="117" class="cls-body">+returnItem(itemId): Loan</text>
+    <text x="8" y="131" class="cls-body">+reserveItem(memberId, itemId): Reservation</text>
+    <text x="8" y="145" class="cls-body">+cancelReservation(memberId, itemId)</text>
+    <text x="8" y="159" class="cls-body">+updateMemberPolicy(memberId, policy)</text>
+    <text x="8" y="171" class="cls-body">+undoBorrow / undoReturn / undoReserve()</text>
+  </g>
+
+  <!-- Member -->
+  <g transform="translate(50, 405)">
+    <rect width="280" height="135" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#0e7490"/>
+    <line x1="0" y1="100" x2="280" y2="100" stroke="#0e7490"/>
+    <text x="140" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;Strategy Context&gt;&gt;</text>
+    <text x="140" y="30" text-anchor="middle" class="cls-name">Member</text>
+    <text x="8" y="51" class="cls-body">-id: String, -name: String</text>
+    <text x="8" y="64" class="cls-body">-category: MemberCategory</text>
+    <text x="8" y="77" class="cls-body">-borrowingPolicy: BorrowingPolicy</text>
+    <text x="8" y="90" class="cls-body">-activeLoans: List&lt;Loan&gt;</text>
+    <text x="8" y="115" class="cls-body">+setBorrowingPolicy(BorrowingPolicy)</text>
+    <text x="8" y="128" class="cls-body">+getActiveLoanCount(): int</text>
+  </g>
+
+  <!-- LibraryCatalog -->
+  <g transform="translate(775, 405)">
+    <rect width="255" height="135" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="255" y2="36" stroke="#15803d"/>
+    <line x1="0" y1="62" x2="255" y2="62" stroke="#15803d"/>
+    <text x="127" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;Iterator Aggregate&gt;&gt;</text>
+    <text x="127" y="30" text-anchor="middle" class="cls-name">LibraryCatalog</text>
+    <text x="8" y="52" class="cls-body">-items: Map&lt;String, LibraryItem&gt;</text>
+    <text x="8" y="77" class="cls-body">+createAllItemsIterator()</text>
+    <text x="8" y="91" class="cls-body">+createAvailableIterator()</text>
+    <text x="8" y="105" class="cls-body">+createTypeIterator(ItemType)</text>
+    <text x="8" y="119" class="cls-body">+createKeywordIterator(String)</text>
+  </g>
+
+  <!-- LibraryItem -->
+  <g transform="translate(565, 595)">
+    <rect width="315" height="100" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="315" y2="36" stroke="#6d28d9"/>
+    <line x1="0" y1="66" x2="315" y2="66" stroke="#6d28d9"/>
+    <text x="157" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;State Context&gt;&gt;</text>
+    <text x="157" y="30" text-anchor="middle" class="cls-name">LibraryItem</text>
+    <text x="8" y="51" class="cls-body">-id, -title, -type: ItemType, -state: ItemState</text>
+    <text x="8" y="81" class="cls-body">+borrow() / +returnItem() / +reserve()</text>
+    <text x="8" y="94" class="cls-body">+cancelReservation() / +setState(ItemState)</text>
+  </g>
+
+  <!-- Loan & Reservation -->
+  <g transform="translate(50, 595)">
+    <rect width="210" height="92" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="0" y1="26" x2="210" y2="26" stroke="#475569"/>
+    <text x="105" y="18" text-anchor="middle" class="cls-name">Loan</text>
+    <text x="8" y="42" class="cls-body">-loanId: String</text>
+    <text x="8" y="56" class="cls-body">-borrowDate, -dueDate</text>
+    <text x="8" y="70" class="cls-body">-policyApplied: String</text>
+    <text x="8" y="84" class="cls-body">+markReturned() / reactivate()</text>
+  </g>
+  <g transform="translate(285, 595)">
+    <rect width="230" height="92" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <line x1="0" y1="26" x2="230" y2="26" stroke="#475569"/>
+    <text x="115" y="18" text-anchor="middle" class="cls-name">Reservation</text>
+    <text x="8" y="42" class="cls-body">-reservationId: String</text>
+    <text x="8" y="56" class="cls-body">-requestDate: LocalDate</text>
+    <text x="8" y="70" class="cls-body">-status: ACTIVE|FULFILLED|CANCEL</text>
+    <text x="8" y="84" class="cls-body">+cancel() / +fulfill() / +reactivate()</text>
+  </g>
+
+  <!-- Internal Model links -->
+  <line x1="560" y1="310" x2="560" y2="405" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="598" y="352" class="rel-label">commands / queries</text>
+  <line x1="390" y1="470" x2="330" y2="470" stroke="#334155" stroke-width="1.4" marker-start="url(#aggr)" marker-end="url(#arrow)"/>
+  <line x1="730" y1="470" x2="775" y2="470" stroke="#334155" stroke-width="1.4" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+  <path d="M 850 540 L 850 595" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#aggr)" marker-end="url(#arrow)"/>
+  <path d="M 900 302 L 900 345 L 650 345 L 650 405" fill="none" stroke="#b45309" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="775" y="340" text-anchor="middle" class="rel-label" fill="#b45309">Receiver (Commands -&gt; LibraryService)</text>
+
+  <!-- ==================== PACKAGE 3: OBSERVER (Middle Right) ==================== -->
+  <rect x="1080" y="365" width="450" height="345" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="1080" y="365" width="235" height="24" rx="4" fill="#db2777"/>
+  <text x="1197" y="381" text-anchor="middle" class="badge-text">3. OBSERVER PATTERN (library.observer)</text>
+
+  <!-- LibraryEventPublisher -->
+  <g transform="translate(1105, 405)">
+    <rect width="400" height="74" rx="4" fill="#ffffff" stroke="#be185d" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="400" y2="36" stroke="#be185d"/>
+    <text x="200" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / Subject&gt;&gt;</text>
+    <text x="200" y="30" text-anchor="middle" class="cls-name">LibraryEventPublisher</text>
+    <text x="8" y="52" class="cls-body">+addObserver(o) / +removeObserver(o)</text>
+    <text x="8" y="66" class="cls-body">+notifyObservers(event: LibraryEvent)</text>
+  </g>
+
+  <!-- LibraryObserver -->
+  <g transform="translate(1155, 505)">
+    <rect width="300" height="62" rx="4" fill="#ffffff" stroke="#be185d" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="300" y2="36" stroke="#be185d"/>
+    <text x="150" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / Observer&gt;&gt;</text>
+    <text x="150" y="30" text-anchor="middle" class="cls-name">LibraryObserver</text>
+    <text x="8" y="52" class="cls-body">+onLibraryEvent(event: LibraryEvent)</text>
+  </g>
+
+  <!-- Concrete Observers -->
+  <g transform="translate(1098, 608)">
+    <rect width="205" height="80" rx="4" fill="#ffffff" stroke="#be185d" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="205" y2="36" stroke="#be185d"/>
+    <text x="102" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteObserver 1&gt;&gt;</text>
+    <text x="102" y="30" text-anchor="middle" class="cls-name">MemberNotificationObserver</text>
+    <text x="6" y="52" class="cls-body">-notifications: List&lt;String&gt;</text>
+    <text x="6" y="68" class="cls-body">+getNotificationsForMember()</text>
+  </g>
+  <g transform="translate(1320, 608)">
+    <rect width="195" height="80" rx="4" fill="#ffffff" stroke="#be185d" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="195" y2="36" stroke="#be185d"/>
+    <text x="97" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteObserver 2&gt;&gt;</text>
+    <text x="97" y="30" text-anchor="middle" class="cls-name">AuditLogObserver</text>
+    <text x="6" y="52" class="cls-body">-entries: List&lt;String&gt;</text>
+    <text x="6" y="68" class="cls-body">+getEntries(): List&lt;String&gt;</text>
+  </g>
+
+  <!-- Observer arrows -->
+  <line x1="1305" y1="479" x2="1305" y2="505" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M 1200 608 L 1200 587 L 1305 587 L 1305 567" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+  <path d="M 1417 608 L 1417 587 L 1305 587" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 730 430 L 752 430 L 752 390 L 1065 390 L 1065 440 L 1105 440" fill="none" stroke="#be185d" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+
+  <!-- ==================== PACKAGE 2: STRATEGY (Bottom Left) ==================== -->
+  <rect x="30" y="750" width="480" height="335" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <rect x="30" y="750" width="235" height="24" rx="4" fill="#0891b2"/>
+  <text x="147" y="766" text-anchor="middle" class="badge-text">2. STRATEGY PATTERN (library.strategy)</text>
+
+  <!-- BorrowingPolicy -->
+  <g transform="translate(90, 790)">
+    <rect width="360" height="106" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="360" y2="36" stroke="#0e7490"/>
+    <text x="180" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / Strategy&gt;&gt;</text>
+    <text x="180" y="30" text-anchor="middle" class="cls-name">BorrowingPolicy</text>
+    <text x="8" y="52" class="cls-body">+getLoanPeriodDays(): int</text>
+    <text x="8" y="66" class="cls-body">+getMaxConcurrentLoans(): int</text>
+    <text x="8" y="80" class="cls-body">+canBorrowItemType(ItemType): boolean</text>
+    <text x="8" y="94" class="cls-body">+calculateDueDate(LocalDate): LocalDate</text>
+  </g>
+
+  <!-- Concrete Strategies -->
+  <g transform="translate(46, 940)">
+    <rect width="142" height="120" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="142" y2="36" stroke="#0e7490"/>
+    <text x="71" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteStrategy&gt;&gt;</text>
+    <text x="71" y="30" text-anchor="middle" class="cls-name">StudentPolicy</text>
+    <text x="6" y="54" class="cls-body">14 days</text>
+    <text x="6" y="70" class="cls-body">Max 2 loans</text>
+    <text x="6" y="86" class="cls-body">No REFERENCE</text>
+  </g>
+  <g transform="translate(199, 940)">
+    <rect width="142" height="120" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="142" y2="36" stroke="#0e7490"/>
+    <text x="71" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteStrategy&gt;&gt;</text>
+    <text x="71" y="30" text-anchor="middle" class="cls-name">FacultyPolicy</text>
+    <text x="6" y="54" class="cls-body">30 days</text>
+    <text x="6" y="70" class="cls-body">Max 5 loans</text>
+    <text x="6" y="86" class="cls-body">All item types</text>
+  </g>
+  <g transform="translate(352, 940)">
+    <rect width="142" height="120" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="142" y2="36" stroke="#0e7490"/>
+    <text x="71" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteStrategy&gt;&gt;</text>
+    <text x="71" y="30" text-anchor="middle" class="cls-name">ShortTermExam</text>
+    <text x="6" y="54" class="cls-body">3 days</text>
+    <text x="6" y="70" class="cls-body">Max 1 loan</text>
+    <text x="6" y="86" class="cls-body">No REFERENCE</text>
+  </g>
+
+  <!-- Strategy arrows -->
+  <path d="M 117 940 L 117 918 L 270 918 L 270 896" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+  <line x1="270" y1="940" x2="270" y2="918" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 423 940 L 423 918 L 270 918" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 270 540 L 270 790" fill="none" stroke="#0e7490" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="278" y="735" class="rel-label" fill="#0e7490">delegates policy</text>
+
+  <!-- ==================== PACKAGE 4: STATE (Bottom Center) ==================== -->
+  <rect x="540" y="750" width="490" height="335" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="540" y="750" width="215" height="24" rx="4" fill="#7c3aed"/>
+  <text x="647" y="766" text-anchor="middle" class="badge-text">4. STATE PATTERN (library.state)</text>
+
+  <!-- ItemState -->
+  <g transform="translate(595, 790)">
+    <rect width="380" height="106" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="380" y2="36" stroke="#6d28d9"/>
+    <text x="190" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / State&gt;&gt;</text>
+    <text x="190" y="30" text-anchor="middle" class="cls-name">ItemState</text>
+    <text x="8" y="52" class="cls-body">+getStateName(): String, +isAvailable(): boolean</text>
+    <text x="8" y="66" class="cls-body">+borrow(item, member, loan): void</text>
+    <text x="8" y="80" class="cls-body">+returnItem(item): void</text>
+    <text x="8" y="94" class="cls-body">+reserve(...) / +cancelReservation(...)</text>
+  </g>
+
+  <!-- Concrete States -->
+  <g transform="translate(558, 940)">
+    <rect width="145" height="120" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#6d28d9"/>
+    <text x="72" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="72" y="30" text-anchor="middle" class="cls-name">AvailableState</text>
+    <text x="6" y="54" class="cls-body">borrow -&gt; Borrowed</text>
+    <text x="6" y="70" class="cls-body">return: REJECT</text>
+    <text x="6" y="86" class="cls-body">reserve: REJECT</text>
+  </g>
+  <g transform="translate(713, 940)">
+    <rect width="145" height="120" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#6d28d9"/>
+    <text x="72" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="72" y="30" text-anchor="middle" class="cls-name">BorrowedState</text>
+    <text x="6" y="54" class="cls-body">borrow: REJECT</text>
+    <text x="6" y="70" class="cls-body">return -&gt; Avail/Res</text>
+    <text x="6" y="86" class="cls-body">reserve: ALLOW</text>
+  </g>
+  <g transform="translate(868, 940)">
+    <rect width="145" height="120" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.3"/>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#6d28d9"/>
+    <text x="72" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="72" y="30" text-anchor="middle" class="cls-name">ReservedState</text>
+    <text x="6" y="54" class="cls-body">borrow: reserver</text>
+    <text x="6" y="70" class="cls-body">cancel -&gt; Available</text>
+    <text x="6" y="86" class="cls-body">return: REJECT</text>
+  </g>
+
+  <!-- State arrows -->
+  <path d="M 630 940 L 630 918 L 785 918 L 785 896" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+  <line x1="785" y1="940" x2="785" y2="918" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 940 940 L 940 918 L 785 918" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="725" y1="695" x2="725" y2="790" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="733" y="735" class="rel-label" fill="#6d28d9">delegates lifecycle</text>
+
+  <!-- ==================== PACKAGE 6: ITERATOR (Bottom Right) ==================== -->
+  <rect x="1060" y="750" width="470" height="335" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="1060" y="750" width="235" height="24" rx="4" fill="#16a34a"/>
+  <text x="1177" y="766" text-anchor="middle" class="badge-text">6. ITERATOR PATTERN (library.iterator)</text>
+
+  <!-- CatalogIterator -->
+  <g transform="translate(1155, 790)">
+    <rect width="280" height="90" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="#15803d"/>
+    <text x="140" y="15" text-anchor="middle" class="cls-stereo">&lt;&lt;interface / Iterator&gt;&gt;</text>
+    <text x="140" y="30" text-anchor="middle" class="cls-name">CatalogIterator</text>
+    <text x="8" y="52" class="cls-body">+hasNext(): boolean</text>
+    <text x="8" y="66" class="cls-body">+next(): LibraryItem</text>
+    <text x="8" y="80" class="cls-body">+reset(): void</text>
+  </g>
+
+  <!-- Concrete Iterators (2x2 grid) -->
+  <g transform="translate(1082, 922)">
+    <rect width="205" height="62" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+    <text x="102" y="22" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="102" y="42" text-anchor="middle" class="cls-name">AllItemsIterator</text>
+  </g>
+  <g transform="translate(1305, 922)">
+    <rect width="205" height="62" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+    <text x="102" y="22" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="102" y="42" text-anchor="middle" class="cls-name">AvailableItemsIterator</text>
+  </g>
+  <g transform="translate(1082, 1002)">
+    <rect width="205" height="62" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+    <text x="102" y="22" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="102" y="42" text-anchor="middle" class="cls-name">ItemTypeIterator</text>
+  </g>
+  <g transform="translate(1305, 1002)">
+    <rect width="205" height="62" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+    <text x="102" y="22" text-anchor="middle" class="cls-stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="102" y="42" text-anchor="middle" class="cls-name">KeywordSearchIterator</text>
+  </g>
+
+  <!-- Iterator arrows -->
+  <path d="M 1185 922 L 1185 902 L 1295 902 L 1295 880" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+  <path d="M 1407 922 L 1407 902 L 1295 902" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 1030 505 L 1065 505 L 1065 835 L 1155 835" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="1072" y="735" class="rel-label" fill="#15803d">creates</text>
+</svg>

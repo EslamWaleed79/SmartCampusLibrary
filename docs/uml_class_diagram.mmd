@@ -1,0 +1,178 @@
+classDiagram
+    direction TB
+
+    class LibraryController {
+        <<MVC Controller>>
+        -LibraryService model
+        -LibraryView view
+        -CommandManager commandManager
+        +borrowItem(memberId, itemId) CommandResult
+        +returnItem(itemId) CommandResult
+        +reserveItem(memberId, itemId) CommandResult
+        +cancelReservation(memberId, itemId) CommandResult
+        +undoLastAction() CommandResult
+        +changeMemberPolicy(memberId, policy) void
+        +searchCatalog(keyword) void
+    }
+
+    class LibraryView {
+        <<interface / MVC View>>
+        +showCatalog(title, iterator) void
+        +showMembers(members) void
+        +showLoans(title, loans) void
+        +showNotifications(notifications) void
+        +showAuditLog(entries) void
+    }
+
+    class ConsoleLibraryView {
+        +showMenu() void
+    }
+
+    class LibraryService {
+        <<MVC Model / Subject / Receiver>>
+        -LibraryCatalog catalog
+        -Map~String,Member~ members
+        -List~Loan~ loanHistory
+        -List~Reservation~ reservationHistory
+        -List~LibraryObserver~ observers
+        +borrowItem(memberId, itemId) Loan
+        +returnItem(itemId) Loan
+        +reserveItem(memberId, itemId) Reservation
+        +cancelReservation(memberId, itemId) Reservation
+        +updateMemberPolicy(memberId, policy) void
+    }
+
+    class LibraryCatalog {
+        <<Aggregate>>
+        -Map~String,LibraryItem~ items
+        +createAllItemsIterator() CatalogIterator
+        +createAvailableIterator() CatalogIterator
+        +createTypeIterator(type) CatalogIterator
+        +createKeywordIterator(keyword) CatalogIterator
+    }
+
+    class LibraryItem {
+        <<State Context>>
+        -String id
+        -String title
+        -ItemType type
+        -ItemState state
+        +borrow(member, loan) void
+        +returnItem() void
+        +reserve(member, reservation) void
+        +cancelReservation(member) void
+    }
+
+    class Member {
+        <<Strategy Context>>
+        -String id
+        -String name
+        -MemberCategory category
+        -BorrowingPolicy borrowingPolicy
+        +setBorrowingPolicy(policy) void
+    }
+
+    class BorrowingPolicy {
+        <<interface / Strategy>>
+        +getLoanPeriodDays() int
+        +getMaxConcurrentLoans() int
+        +canBorrowItemType(type) boolean
+        +calculateDueDate(borrowDate) LocalDate
+    }
+    class StudentBorrowingPolicy
+    class FacultyBorrowingPolicy
+    class ShortTermExamPolicy
+
+    class LibraryEventPublisher {
+        <<interface / Subject>>
+        +addObserver(observer) void
+        +removeObserver(observer) void
+        +notifyObservers(event) void
+    }
+    class LibraryObserver {
+        <<interface / Observer>>
+        +onLibraryEvent(event) void
+    }
+    class MemberNotificationObserver
+    class AuditLogObserver
+
+    class ItemState {
+        <<interface / State>>
+        +getStateName() String
+        +isAvailable() boolean
+        +borrow(item, member, loan) void
+        +returnItem(item) void
+        +reserve(item, member, reservation) void
+        +cancelReservation(item, member) void
+    }
+    class AvailableState
+    class BorrowedState
+    class ReservedState
+
+    class LibraryCommand {
+        <<interface / Command>>
+        +execute() CommandResult
+        +undo() CommandResult
+        +getDescription() String
+    }
+    class CommandManager {
+        <<Invoker>>
+        -Deque~LibraryCommand~ undoStack
+        +executeCommand(cmd) CommandResult
+        +undoLastCommand() CommandResult
+    }
+    class BorrowItemCommand
+    class ReturnItemCommand
+    class ReserveItemCommand
+    class CancelReservationCommand
+
+    class CatalogIterator {
+        <<interface / Iterator>>
+        +hasNext() boolean
+        +next() LibraryItem
+        +reset() void
+    }
+    class AllItemsIterator
+    class AvailableItemsIterator
+    class ItemTypeIterator
+    class KeywordSearchIterator
+
+    LibraryView <|.. ConsoleLibraryView
+    LibraryController --> LibraryService
+    LibraryController --> LibraryView
+    LibraryController --> CommandManager
+
+    LibraryService *-- LibraryCatalog
+    LibraryService o-- Member
+    LibraryCatalog o-- LibraryItem
+
+    Member --> BorrowingPolicy
+    BorrowingPolicy <|.. StudentBorrowingPolicy
+    BorrowingPolicy <|.. FacultyBorrowingPolicy
+    BorrowingPolicy <|.. ShortTermExamPolicy
+
+    LibraryEventPublisher <|.. LibraryService
+    LibraryEventPublisher o--> LibraryObserver
+    LibraryObserver <|.. MemberNotificationObserver
+    LibraryObserver <|.. AuditLogObserver
+
+    LibraryItem --> ItemState
+    ItemState <|.. AvailableState
+    ItemState <|.. BorrowedState
+    ItemState <|.. ReservedState
+
+    CommandManager o--> LibraryCommand
+    LibraryCommand <|.. BorrowItemCommand
+    LibraryCommand <|.. ReturnItemCommand
+    LibraryCommand <|.. ReserveItemCommand
+    LibraryCommand <|.. CancelReservationCommand
+    BorrowItemCommand --> LibraryService
+    ReturnItemCommand --> LibraryService
+    ReserveItemCommand --> LibraryService
+    CancelReservationCommand --> LibraryService
+
+    LibraryCatalog ..> CatalogIterator
+    CatalogIterator <|.. AllItemsIterator
+    CatalogIterator <|.. AvailableItemsIterator
+    CatalogIterator <|.. ItemTypeIterator
+    CatalogIterator <|.. KeywordSearchIterator

@@ -1,0 +1,38 @@
+﻿Member 5 - Fady Raouf Samir (2300408) - MVC, Demo, Tests, NetBeans Config & Docs
+====================================================================
+HOW TO UPLOAD YOUR FILES TO GITHUB (Zero Merge Conflicts)
+====================================================================
+1. Clone the shared team repository (or pull latest changes):
+   git pull origin main
+
+2. Extract this zip directly into the root of the cloned repo folder
+   (keep the exact folder structure: src/..., docs/..., etc.).
+   Note: Delete this MY_UPLOAD_INSTRUCTIONS.txt before committing.
+
+3. Stage, commit, and push your files:
+   git add .
+   git commit -m "feat(mvc,docs): add MVC View/Controller, Main, demo runner, tests, UML, and report"
+   git push origin main
+
+YOUR INCLUDED FILES (21 files):
+src\library\view\LibraryView.java
+src\library\view\ConsoleLibraryView.java
+src\library\controller\LibraryController.java
+src\library\demo\ScenarioDemoRunner.java
+src\library\Main.java
+test\library\LibrarySystemTest.java
+nbproject\project.xml
+nbproject\project.properties
+build.xml
+manifest.mf
+.gitignore
+README.md
+docs\Design_Report.pdf
+docs\Design_Report.html
+docs\Design_Report.md
+docs\uml_class_diagram.svg
+docs\uml_class_diagram.png
+docs\uml_class_diagram.puml
+docs\uml_class_diagram.mmd
+docs\assets\asu_eng_logo.png
+docs\assets\asu_eng_dome.svg
