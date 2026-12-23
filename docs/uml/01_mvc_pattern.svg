@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1e293b"/>
+    </marker>
+    <style>
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #475569; }
+      .badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .cname { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; }
+      .body { font-size: 10.5px; fill: #1e293b; font-family: Consolas, monospace; }
+      .rel { font-size: 10.5px; font-weight: 600; fill: #1e40af; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#f8fafc"/>
+  <text x="28" y="36" class="title">1. MVC Pattern - Smart Campus Library Services</text>
+  <text x="28" y="55" class="sub">Strict separation of View (library.view), Controller (library.controller), and Model (library.model)</text>
+
+  <!-- VIEW Boundary -->
+  <rect x="28" y="80" width="275" height="270" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="28" y="80" width="150" height="24" rx="4" fill="#2563eb"/>
+  <text x="103" y="96" text-anchor="middle" class="badge">VIEW (library.view)</text>
+
+  <g transform="translate(44, 118)">
+    <rect width="243" height="122" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="243" y2="36" stroke="#1e40af"/>
+    <text x="121" y="15" text-anchor="middle" class="stereo">&lt;&lt;interface / View&gt;&gt;</text>
+    <text x="121" y="30" text-anchor="middle" class="cname">LibraryView</text>
+    <text x="8" y="53" class="body">+showCatalog(title, iter)</text>
+    <text x="8" y="68" class="body">+showMembers(members)</text>
+    <text x="8" y="83" class="body">+showLoans(title, loans)</text>
+    <text x="8" y="98" class="body">+showNotifications(list)</text>
+    <text x="8" y="113" class="body">+showAuditLog / showMenu()</text>
+  </g>
+
+  <g transform="translate(64, 278)">
+    <rect width="203" height="56" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="203" y2="26" stroke="#1e40af"/>
+    <text x="101" y="18" text-anchor="middle" class="cname">ConsoleLibraryView</text>
+    <text x="8" y="44" class="body">+showMenu() / +showError()</text>
+  </g>
+  <line x1="165" y1="278" x2="165" y2="240" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#impl)"/>
+
+  <!-- CONTROLLER Boundary -->
+  <rect x="340" y="80" width="295" height="270" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="340" y="80" width="215" height="24" rx="4" fill="#2563eb"/>
+  <text x="447" y="96" text-anchor="middle" class="badge">CONTROLLER (library.controller)</text>
+
+  <g transform="translate(356, 118)">
+    <rect width="263" height="216" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="263" y2="36" stroke="#1e40af"/>
+    <line x1="0" y1="88" x2="263" y2="88" stroke="#1e40af"/>
+    <text x="131" y="15" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+    <text x="131" y="30" text-anchor="middle" class="cname">LibraryController</text>
+    <text x="8" y="52" class="body">-model: LibraryService</text>
+    <text x="8" y="66" class="body">-view: LibraryView</text>
+    <text x="8" y="80" class="body">-commandManager: CommandManager</text>
+    <text x="8" y="104" class="body">+borrowItem(mId, iId)</text>
+    <text x="8" y="119" class="body">+returnItem(iId)</text>
+    <text x="8" y="134" class="body">+reserveItem(mId, iId)</text>
+    <text x="8" y="149" class="body">+cancelReservation(mId, iId)</text>
+    <text x="8" y="164" class="body">+undoLastAction()</text>
+    <text x="8" y="179" class="body">+changeMemberPolicy(mId, p)</text>
+    <text x="8" y="194" class="body">+searchCatalog(keyword)</text>
+    <text x="8" y="209" class="body">+displayAllCatalogItems()</text>
+  </g>
+
+  <!-- Main Entry -->
+  <g transform="translate(690, 118)">
+    <rect width="240" height="92" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+    <line x1="0" y1="36" x2="240" y2="36" stroke="#475569"/>
+    <text x="120" y="15" text-anchor="middle" class="stereo">&lt;&lt;Entry Point&gt;&gt;</text>
+    <text x="120" y="30" text-anchor="middle" class="cname">Main / ScenarioDemoRunner</text>
+    <text x="8" y="54" class="body">+main(args: String[]): void</text>
+    <text x="8" y="70" class="body">+runFullDemo(): void</text>
+    <text x="8" y="85" class="body">wires Model + View + Controller</text>
+  </g>
+
+  <!-- MODEL Boundary -->
+  <rect x="28" y="388" width="904" height="205" rx="8" fill="#f5f3ff" stroke="#1e40af" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="28" y="388" width="180" height="24" rx="4" fill="#1e40af"/>
+  <text x="118" y="404" text-anchor="middle" class="badge">MODEL (library.model)</text>
+
+  <g transform="translate(46, 426)">
+    <rect width="290" height="148" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="290" y2="36" stroke="#1e40af"/>
+    <text x="145" y="15" text-anchor="middle" class="stereo">&lt;&lt;Model / Core Service&gt;&gt;</text>
+    <text x="145" y="30" text-anchor="middle" class="cname">LibraryService</text>
+    <text x="8" y="53" class="body">-catalog: LibraryCatalog</text>
+    <text x="8" y="68" class="body">-members: Map&lt;String, Member&gt;</text>
+    <text x="8" y="83" class="body">-loanHistory: List&lt;Loan&gt;</text>
+    <text x="8" y="98" class="body">+borrowItem / returnItem()</text>
+    <text x="8" y="113" class="body">+reserveItem / cancelReservation()</text>
+    <text x="8" y="128" class="body">+searchCatalog / iterateAll()</text>
+    <text x="8" y="142" class="body">(Zero console I/O dependencies)</text>
+  </g>
+
+  <g transform="translate(380, 426)">
+    <rect width="165" height="65" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="82" y="24" text-anchor="middle" class="cname">LibraryCatalog</text>
+    <text x="10" y="46" class="body">-items: Map&lt;K,V&gt;</text>
+  </g>
+  <g transform="translate(570, 426)">
+    <rect width="155" height="65" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="77" y="24" text-anchor="middle" class="cname">LibraryItem</text>
+    <text x="10" y="46" class="body">-state: ItemState</text>
+  </g>
+  <g transform="translate(750, 426)">
+    <rect width="160" height="65" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="80" y="24" text-anchor="middle" class="cname">Member</text>
+    <text x="10" y="46" class="body">-policy: BorrowingPolicy</text>
+  </g>
+  <g transform="translate(460, 514)">
+    <rect width="170" height="58" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="85" y="24" text-anchor="middle" class="cname">Loan</text>
+    <text x="10" y="44" class="body">-borrowDate, -dueDate</text>
+  </g>
+  <g transform="translate(665, 514)">
+    <rect width="175" height="58" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="87" y="24" text-anchor="middle" class="cname">Reservation</text>
+    <text x="10" y="44" class="body">-status: ACTIVE|CANCEL</text>
+  </g>
+
+  <!-- Links -->
+  <line x1="356" y1="175" x2="287" y2="175" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="321" y="166" text-anchor="middle" class="rel">renders</text>
+  <line x1="690" y1="165" x2="619" y2="165" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="655" y="156" text-anchor="middle" class="rel">invokes</text>
+  <path d="M 487 334 L 487 368 L 191 368 L 191 426" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="340" y="362" text-anchor="middle" class="rel">updates &amp; queries model</text>
+  <line x1="336" y1="458" x2="380" y2="458" stroke="#1e293b" stroke-width="1.4" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+  <line x1="545" y1="458" x2="570" y2="458" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

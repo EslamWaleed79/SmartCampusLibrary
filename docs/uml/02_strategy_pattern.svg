@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #475569; }
+      .cname { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #0e7490; }
+      .body { font-size: 10.5px; fill: #1e293b; font-family: Consolas, monospace; }
+      .rel { font-size: 10.5px; font-weight: 600; fill: #0e7490; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#f8fafc"/>
+  <text x="28" y="36" class="title">2. Strategy Pattern - Interchangeable Borrowing Policies</text>
+  <text x="28" y="55" class="sub">Member delegates loan duration, concurrent limits, and item type eligibility to a swappable BorrowingPolicy</text>
+
+  <!-- Context: Member -->
+  <g transform="translate(40, 100)">
+    <rect width="315" height="175" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+    <line x1="0" y1="38" x2="315" y2="38" stroke="#0891b2"/>
+    <line x1="0" y1="115" x2="315" y2="115" stroke="#0891b2"/>
+    <text x="157" y="16" text-anchor="middle" class="stereo">&lt;&lt;Context&gt;&gt;</text>
+    <text x="157" y="32" text-anchor="middle" class="cname">Member (library.model)</text>
+    <text x="10" y="56" class="body">-id: String</text>
+    <text x="10" y="72" class="body">-name: String</text>
+    <text x="10" y="88" class="body">-category: MemberCategory</text>
+    <text x="10" y="104" class="body">-borrowingPolicy: BorrowingPolicy</text>
+    <text x="10" y="134" class="body">+getBorrowingPolicy(): BorrowingPolicy</text>
+    <text x="10" y="150" class="body">+setBorrowingPolicy(p: BorrowingPolicy)</text>
+    <text x="10" y="166" class="body">+getActiveLoanCount(): int</text>
+  </g>
+
+  <!-- Strategy Interface -->
+  <g transform="translate(470, 100)">
+    <rect width="435" height="150" rx="6" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+    <line x1="0" y1="38" x2="435" y2="38" stroke="#0891b2"/>
+    <text x="217" y="16" text-anchor="middle" class="stereo">&lt;&lt;interface / Strategy&gt;&gt;</text>
+    <text x="217" y="32" text-anchor="middle" class="cname">BorrowingPolicy (library.strategy)</text>
+    <text x="12" y="58" class="body">+getPolicyName(): String</text>
+    <text x="12" y="76" class="body">+getLoanPeriodDays(): int</text>
+    <text x="12" y="94" class="body">+getMaxConcurrentLoans(): int</text>
+    <text x="12" y="112" class="body">+canBorrowItemType(type: ItemType): boolean</text>
+    <text x="12" y="130" class="body">+calculateDueDate(borrowDate: LocalDate): LocalDate</text>
+  </g>
+
+  <!-- Member -> BorrowingPolicy -->
+  <line x1="355" y1="175" x2="470" y2="175" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="412" y="165" text-anchor="middle" class="rel">has-a / delegates</text>
+
+  <!-- Concrete Strategies -->
+  <g transform="translate(40, 360)">
+    <rect width="275" height="175" rx="6" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="275" y2="38" stroke="#0e7490"/>
+    <text x="137" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteStrategy 1&gt;&gt;</text>
+    <text x="137" y="32" text-anchor="middle" class="cname">StudentBorrowingPolicy</text>
+    <text x="10" y="60" class="body">getLoanPeriodDays()    -&gt; 14</text>
+    <text x="10" y="80" class="body">getMaxConcurrentLoans() -&gt; 2</text>
+    <text x="10" y="100" class="body">canBorrowItemType():</text>
+    <text x="10" y="118" class="body">  BOOK / JOURNAL  -&gt; true</text>
+    <text x="10" y="136" class="body">  REFERENCE       -&gt; false</text>
+    <text x="10" y="160" class="sub">Default for STUDENT members</text>
+  </g>
+
+  <g transform="translate(342, 360)">
+    <rect width="275" height="175" rx="6" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="275" y2="38" stroke="#0e7490"/>
+    <text x="137" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteStrategy 2&gt;&gt;</text>
+    <text x="137" y="32" text-anchor="middle" class="cname">FacultyBorrowingPolicy</text>
+    <text x="10" y="60" class="body">getLoanPeriodDays()    -&gt; 30</text>
+    <text x="10" y="80" class="body">getMaxConcurrentLoans() -&gt; 5</text>
+    <text x="10" y="100" class="body">canBorrowItemType():</text>
+    <text x="10" y="118" class="body">  BOOK / JOURNAL  -&gt; true</text>
+    <text x="10" y="136" class="body">  REFERENCE       -&gt; true</text>
+    <text x="10" y="160" class="sub">Default for FACULTY members</text>
+  </g>
+
+  <g transform="translate(645, 360)">
+    <rect width="275" height="175" rx="6" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="275" y2="38" stroke="#0e7490"/>
+    <text x="137" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteStrategy 3&gt;&gt;</text>
+    <text x="137" y="32" text-anchor="middle" class="cname">ShortTermExamPolicy</text>
+    <text x="10" y="60" class="body">getLoanPeriodDays()    -&gt; 3</text>
+    <text x="10" y="80" class="body">getMaxConcurrentLoans() -&gt; 1</text>
+    <text x="10" y="100" class="body">canBorrowItemType():</text>
+    <text x="10" y="118" class="body">  BOOK / JOURNAL  -&gt; true</text>
+    <text x="10" y="136" class="body">  REFERENCE       -&gt; false</text>
+    <text x="10" y="160" class="sub">Swapped at runtime via setPolicy</text>
+  </g>
+
+  <!-- Realization lines -->
+  <path d="M 177 360 L 177 308 L 687 308 L 687 250" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+  <path d="M 480 360 L 480 308" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <path d="M 782 360 L 782 308 L 687 308" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Footer Note -->
+  <rect x="40" y="555" width="880" height="42" rx="5" fill="#ecfeff" stroke="#0891b2"/>
+  <text x="55" y="581" class="sub">Evaluated in LibraryService.borrowItem() and swappable at runtime via LibraryService.updateMemberPolicy(memberId, newPolicy) without modifying Member or LibraryService.</text>
+</svg>

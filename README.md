@@ -53,7 +53,14 @@ java -cp "build/classes;build/test/classes" library.LibrarySystemTest
 5. Places and cancels a reservation, then undoes the cancellation via `CommandManager`.
 6. Prints the final catalog, active loans/reservations, member notifications, audit log, and command history.
 
-## Docs
+## Docs & UML Diagrams
 
 - Design Report: [docs/Design_Report.pdf](docs/Design_Report.pdf)
-- UML Class Diagram: [docs/uml_class_diagram.png](docs/uml_class_diagram.png)
+- Full System UML: [docs/uml_class_diagram.png](docs/uml_class_diagram.png)
+- Pattern UML Diagrams:
+  - [1. MVC Pattern](docs/uml/01_mvc_pattern.png)
+  - [2. Strategy Pattern](docs/uml/02_strategy_pattern.png)
+  - [3. Observer Pattern](docs/uml/03_observer_pattern.png)
+  - [4. State Pattern](docs/uml/04_state_pattern.png)
+  - [5. Command Pattern](docs/uml/05_command_pattern.png)
+  - [6. Iterator Pattern](docs/uml/06_iterator_pattern.png)

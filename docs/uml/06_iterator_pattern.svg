@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #475569; }
+      .cname { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #15803d; }
+      .body { font-size: 10.5px; fill: #1e293b; font-family: Consolas, monospace; }
+      .rel { font-size: 10.5px; font-weight: 600; fill: #15803d; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#f8fafc"/>
+  <text x="28" y="36" class="title">6. Iterator Pattern - Encapsulated Catalog Search &amp; Filtering</text>
+  <text x="28" y="55" class="sub">LibraryCatalog hides its internal LinkedHashMap behind uniform CatalogIterator implementations</text>
+
+  <!-- Aggregate: LibraryCatalog -->
+  <g transform="translate(35, 95)">
+    <rect width="340" height="175" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <line x1="0" y1="38" x2="340" y2="38" stroke="#16a34a"/>
+    <line x1="0" y1="74" x2="340" y2="74" stroke="#16a34a"/>
+    <text x="170" y="16" text-anchor="middle" class="stereo">&lt;&lt;Aggregate&gt;&gt;</text>
+    <text x="170" y="32" text-anchor="middle" class="cname">LibraryCatalog (library.model)</text>
+    <text x="10" y="58" class="body">-items: Map&lt;String, LibraryItem&gt;</text>
+    <text x="10" y="94" class="body">+createAllItemsIterator(): CatalogIterator</text>
+    <text x="10" y="112" class="body">+createAvailableIterator(): CatalogIterator</text>
+    <text x="10" y="130" class="body">+createTypeIterator(t): CatalogIterator</text>
+    <text x="10" y="148" class="body">+createKeywordIterator(k): CatalogIterator</text>
+    <text x="10" y="166" class="body">+addItem(item) / +findById(id)</text>
+  </g>
+
+  <!-- Iterator Interface -->
+  <g transform="translate(520, 95)">
+    <rect width="390" height="120" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <line x1="0" y1="38" x2="390" y2="38" stroke="#16a34a"/>
+    <text x="195" y="16" text-anchor="middle" class="stereo">&lt;&lt;interface / Iterator&gt;&gt;</text>
+    <text x="195" y="32" text-anchor="middle" class="cname">CatalogIterator (library.iterator)</text>
+    <text x="14" y="60" class="body">+hasNext(): boolean</text>
+    <text x="14" y="80" class="body">+next(): LibraryItem</text>
+    <text x="14" y="100" class="body">+reset(): void</text>
+  </g>
+
+  <line x1="375" y1="155" x2="520" y2="155" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="447" y="145" text-anchor="middle" class="rel">creates</text>
+
+  <!-- 4 Concrete Iterators -->
+  <g transform="translate(35, 345)">
+    <rect width="210" height="125" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="210" y2="36" stroke="#15803d"/>
+    <text x="105" y="15" text-anchor="middle" class="stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="105" y="30" text-anchor="middle" class="cname">AllItemsIterator</text>
+    <text x="8" y="56" class="body">-items: List&lt;LibraryItem&gt;</text>
+    <text x="8" y="74" class="body">-index: int</text>
+    <text x="8" y="102" class="sub">Visits every catalog item</text>
+  </g>
+  <g transform="translate(262, 345)">
+    <rect width="210" height="125" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="210" y2="36" stroke="#15803d"/>
+    <text x="105" y="15" text-anchor="middle" class="stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="105" y="30" text-anchor="middle" class="cname">AvailableItemsIterator</text>
+    <text x="8" y="56" class="body">-items: List&lt;LibraryItem&gt;</text>
+    <text x="8" y="74" class="body">-index: int</text>
+    <text x="8" y="102" class="sub">Skips items not AVAILABLE</text>
+  </g>
+  <g transform="translate(488, 345)">
+    <rect width="210" height="125" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="210" y2="36" stroke="#15803d"/>
+    <text x="105" y="15" text-anchor="middle" class="stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="105" y="30" text-anchor="middle" class="cname">ItemTypeIterator</text>
+    <text x="8" y="56" class="body">-targetType: ItemType</text>
+    <text x="8" y="74" class="body">-index: int</text>
+    <text x="8" y="102" class="sub">Filters BOOK/REF/JOURNAL</text>
+  </g>
+  <g transform="translate(715, 345)">
+    <rect width="210" height="125" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="210" y2="36" stroke="#15803d"/>
+    <text x="105" y="15" text-anchor="middle" class="stereo">&lt;&lt;ConcreteIterator&gt;&gt;</text>
+    <text x="105" y="30" text-anchor="middle" class="cname">KeywordSearchIterator</text>
+    <text x="8" y="56" class="body">-keyword: String</text>
+    <text x="8" y="74" class="body">-index: int</text>
+    <text x="8" y="102" class="sub">Matches ID/title/author</text>
+  </g>
+
+  <path d="M 140 345 L 140 302 L 715 302 L 715 215" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+  <path d="M 367 345 L 367 302" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <path d="M 593 345 L 593 302" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <path d="M 820 345 L 820 302 L 715 302" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Client usage bar -->
+  <rect x="35" y="510" width="890" height="72" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="480" y="535" text-anchor="middle" class="cname">Uniform Client Consumption (ConsoleLibraryView.showCatalog)</text>
+  <text x="480" y="560" text-anchor="middle" class="body">while (iterator.hasNext()) { LibraryItem item = iterator.next(); System.out.println(item); }</text>
+</svg>

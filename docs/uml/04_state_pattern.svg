@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #475569; }
+      .cname { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #6d28d9; }
+      .body { font-size: 10.5px; fill: #1e293b; font-family: Consolas, monospace; }
+      .rel { font-size: 10.5px; font-weight: 600; fill: #6d28d9; }
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#f8fafc"/>
+  <text x="28" y="36" class="title">4. State Pattern - LibraryItem Lifecycle &amp; Transition Rules</text>
+  <text x="28" y="55" class="sub">LibraryItem delegates circulation actions to its current ItemState, eliminating scattered status if/else blocks</text>
+
+  <!-- Context: LibraryItem -->
+  <g transform="translate(35, 92)">
+    <rect width="330" height="175" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <line x1="0" y1="38" x2="330" y2="38" stroke="#7c3aed"/>
+    <line x1="0" y1="102" x2="330" y2="102" stroke="#7c3aed"/>
+    <text x="165" y="16" text-anchor="middle" class="stereo">&lt;&lt;Context&gt;&gt;</text>
+    <text x="165" y="32" text-anchor="middle" class="cname">LibraryItem (library.model)</text>
+    <text x="10" y="56" class="body">-id, -title, -author, -type: ItemType</text>
+    <text x="10" y="72" class="body">-state: ItemState</text>
+    <text x="10" y="88" class="body">-currentLoan, -activeReservation</text>
+    <text x="10" y="120" class="body">+borrow(member, loan) -&gt; state.borrow()</text>
+    <text x="10" y="136" class="body">+returnItem()         -&gt; state.returnItem()</text>
+    <text x="10" y="152" class="body">+reserve(m, res)      -&gt; state.reserve()</text>
+    <text x="10" y="168" class="body">+cancelReservation(m) / +setState(s)</text>
+  </g>
+
+  <!-- State Interface -->
+  <g transform="translate(475, 92)">
+    <rect width="450" height="155" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="0" y1="38" x2="450" y2="38" stroke="#7c3aed"/>
+    <text x="225" y="16" text-anchor="middle" class="stereo">&lt;&lt;interface / State&gt;&gt;</text>
+    <text x="225" y="32" text-anchor="middle" class="cname">ItemState (library.state)</text>
+    <text x="12" y="58" class="body">+getStateName(): String</text>
+    <text x="12" y="75" class="body">+isAvailable(): boolean</text>
+    <text x="12" y="92" class="body">+borrow(item, member, loan): void</text>
+    <text x="12" y="109" class="body">+returnItem(item): void</text>
+    <text x="12" y="126" class="body">+reserve(item, member, reservation): void</text>
+    <text x="12" y="143" class="body">+cancelReservation(item, member): void</text>
+  </g>
+
+  <line x1="365" y1="170" x2="475" y2="170" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="420" y="160" text-anchor="middle" class="rel">delegates</text>
+
+  <!-- Concrete States -->
+  <g transform="translate(35, 325)">
+    <rect width="280" height="160" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="280" y2="38" stroke="#6d28d9"/>
+    <text x="140" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="140" y="32" text-anchor="middle" class="cname">AvailableState</text>
+    <text x="10" y="58" class="body">isAvailable() -&gt; true</text>
+    <text x="10" y="78" class="body">borrow()      -&gt; BorrowedState</text>
+    <text x="10" y="98" class="body">returnItem()  -&gt; THROW IllegalState</text>
+    <text x="10" y="118" class="body">reserve()     -&gt; THROW IllegalState</text>
+    <text x="10" y="138" class="body">cancelRes()   -&gt; THROW IllegalState</text>
+  </g>
+
+  <g transform="translate(340, 325)">
+    <rect width="280" height="160" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="280" y2="38" stroke="#6d28d9"/>
+    <text x="140" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="140" y="32" text-anchor="middle" class="cname">BorrowedState</text>
+    <text x="10" y="58" class="body">isAvailable() -&gt; false</text>
+    <text x="10" y="78" class="body">borrow()      -&gt; THROW IllegalState</text>
+    <text x="10" y="98" class="body">returnItem()  -&gt; Reserved or Avail</text>
+    <text x="10" y="118" class="body">reserve()     -&gt; Queue reservation</text>
+    <text x="10" y="138" class="body">cancelRes()   -&gt; Clear reservation</text>
+  </g>
+
+  <g transform="translate(645, 325)">
+    <rect width="280" height="160" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="280" y2="38" stroke="#6d28d9"/>
+    <text x="140" y="16" text-anchor="middle" class="stereo">&lt;&lt;ConcreteState&gt;&gt;</text>
+    <text x="140" y="32" text-anchor="middle" class="cname">ReservedState (HOLD)</text>
+    <text x="10" y="58" class="body">isAvailable() -&gt; false</text>
+    <text x="10" y="78" class="body">borrow()      -&gt; Reserver ONLY!</text>
+    <text x="10" y="98" class="body">returnItem()  -&gt; THROW IllegalState</text>
+    <text x="10" y="118" class="body">reserve()     -&gt; THROW IllegalState</text>
+    <text x="10" y="138" class="body">cancelRes()   -&gt; AvailableState</text>
+  </g>
+
+  <path d="M 175 325 L 175 285 L 700 285 L 700 247" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+  <path d="M 480 325 L 480 285" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <path d="M 785 325 L 785 285 L 700 285" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Transition Flow Bar -->
+  <rect x="35" y="515" width="890" height="75" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="480" y="538" text-anchor="middle" class="cname">Lifecycle Transitions</text>
+  <text x="480" y="560" text-anchor="middle" class="body">AVAILABLE --(borrow)--&gt; BORROWED --(return, no hold)--&gt; AVAILABLE</text>
+  <text x="480" y="578" text-anchor="middle" class="body">BORROWED --(return, has reservation)--&gt; RESERVED (HOLD) --(reserver borrows)--&gt; BORROWED  |  --(cancel)--&gt; AVAILABLE</text>
+</svg>
