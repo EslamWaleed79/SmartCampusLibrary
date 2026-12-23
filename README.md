@@ -9,7 +9,7 @@ Faculty of Engineering, Ain Shams University
 - Eslam Waleed Ebrahim (2300022) - Strategy pattern, Member, LibraryService
 - Omar Sherif Hussien (2300212) - Observer pattern
 - Ibrahim Hussein Mohamed (2300028) - Command pattern, Iterator pattern, LibraryCatalog
-- Fady Raouf Samir (2300408) - MVC (View & Controller), Main, demo, tests, UML & report
+- Fady Raouf Samir (2300408) - MVC (View & Controller)
 
 ## Overview
 
