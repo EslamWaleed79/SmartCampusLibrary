@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SmartCampusLibrary" default="default" basedir=".">
+    <description>Builds, tests, and runs the SmartCampusLibrary project.</description>
+    <property name="src.dir" value="src"/>
+    <property name="test.dir" value="test"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="test.classes.dir" value="${build.dir}/test/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="main.class" value="library.Main"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false" encoding="UTF-8"/>
+    </target>
+
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/SmartCampusLibrary.jar" basedir="${classes.dir}" manifest="manifest.mf"/>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" classpath="${classes.dir}" fork="true"/>
+    </target>
+
+    <target name="test" depends="compile">
+        <mkdir dir="${test.classes.dir}"/>
+        <javac srcdir="${test.dir}" destdir="${test.classes.dir}" classpath="${classes.dir}" includeantruntime="false" encoding="UTF-8"/>
+        <java classname="library.LibrarySystemTest" classpath="${classes.dir}:${test.classes.dir}" fork="true"/>
+    </target>
+
+    <target name="default" depends="jar"/>
+</project>

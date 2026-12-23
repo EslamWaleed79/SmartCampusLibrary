@@ -1,0 +1,254 @@
+@startuml SmartCampusLibrary_UML
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+title Smart Campus Library Services (Scenario A) - UML Class Diagram (All 6 Design Patterns)
+
+package "Entry Point & Demo" {
+    class Main {
+        +main(args: String[]): void
+        -runInteractiveSession(): void
+    }
+    class ScenarioDemoRunner {
+        +runFullDemo(): void
+    }
+}
+
+package "MVC: Controller" #E8F4FD {
+    class LibraryController <<MVC Controller>> {
+        -model: LibraryService
+        -view: LibraryView
+        -commandManager: CommandManager
+        +borrowItem(memberId, itemId): CommandResult
+        +returnItem(itemId): CommandResult
+        +reserveItem(memberId, itemId): CommandResult
+        +cancelReservation(memberId, itemId): CommandResult
+        +undoLastAction(): CommandResult
+        +changeMemberPolicy(memberId, policy): void
+        +searchCatalog(keyword): void
+    }
+}
+
+package "MVC: View" #E8F8F0 {
+    interface LibraryView <<MVC View>> {
+        +showCatalog(title, iterator: CatalogIterator): void
+        +showMembers(members): void
+        +showLoans(title, loans): void
+        +showReservations(reservations): void
+        +showNotifications(notifications): void
+        +showAuditLog(entries): void
+        +showCommandHistory(history): void
+    }
+    class ConsoleLibraryView {
+        +showMenu(): void
+    }
+    ConsoleLibraryView ..|> LibraryView
+}
+
+package "Pattern 5: Command" #FFF3E0 {
+    interface LibraryCommand <<Command>> {
+        +execute(): CommandResult
+        +undo(): CommandResult
+        +getDescription(): String
+    }
+    class CommandManager <<Invoker>> {
+        -undoStack: Deque<LibraryCommand>
+        -executionLog: List<String>
+        +executeCommand(cmd: LibraryCommand): CommandResult
+        +undoLastCommand(): CommandResult
+    }
+    class BorrowItemCommand <<ConcreteCommand>>
+    class ReturnItemCommand <<ConcreteCommand>>
+    class ReserveItemCommand <<ConcreteCommand>>
+    class CancelReservationCommand <<ConcreteCommand>>
+    class CommandResult {
+        -success: boolean
+        -message: String
+    }
+
+    BorrowItemCommand ..|> LibraryCommand
+    ReturnItemCommand ..|> LibraryCommand
+    ReserveItemCommand ..|> LibraryCommand
+    CancelReservationCommand ..|> LibraryCommand
+    CommandManager o--> LibraryCommand : executes & tracks
+    LibraryCommand ..> CommandResult
+}
+
+package "MVC: Model (Domain & Core Service)" #F3E5F5 {
+    class LibraryService <<MVC Model / Subject / Receiver>> {
+        -catalog: LibraryCatalog
+        -members: Map<String, Member>
+        -loanHistory: List<Loan>
+        -reservationHistory: List<Reservation>
+        -observers: List<LibraryObserver>
+        +borrowItem(memberId, itemId): Loan
+        +returnItem(itemId): Loan
+        +reserveItem(memberId, itemId): Reservation
+        +cancelReservation(memberId, itemId): Reservation
+        +updateMemberPolicy(memberId, policy): void
+    }
+    class LibraryCatalog <<Aggregate>> {
+        -items: Map<String, LibraryItem>
+        +addItem(item): void
+        +findById(itemId): LibraryItem
+        +createAllItemsIterator(): CatalogIterator
+        +createAvailableIterator(): CatalogIterator
+        +createTypeIterator(type): CatalogIterator
+        +createKeywordIterator(keyword): CatalogIterator
+    }
+    class LibraryItem <<State Context>> {
+        -id: String
+        -title: String
+        -author: String
+        -type: ItemType
+        -state: ItemState
+        -currentLoan: Loan
+        -activeReservation: Reservation
+        +borrow(member, loan): void
+        +returnItem(): void
+        +reserve(member, reservation): void
+        +cancelReservation(member): void
+    }
+    class Member <<Strategy Context>> {
+        -id: String
+        -name: String
+        -category: MemberCategory
+        -borrowingPolicy: BorrowingPolicy
+        -activeLoans: List<Loan>
+        +setBorrowingPolicy(policy): void
+    }
+    class Loan {
+        -loanId: String
+        -borrowDate: LocalDate
+        -dueDate: LocalDate
+        -active: boolean
+    }
+    class Reservation {
+        -reservationId: String
+        -requestDate: LocalDate
+        -status: Status
+    }
+    enum ItemType {
+        BOOK
+        REFERENCE
+        JOURNAL
+    }
+    enum MemberCategory {
+        STUDENT
+        FACULTY
+    }
+
+    LibraryService *-- LibraryCatalog
+    LibraryService o-- Member
+    LibraryService o-- Loan
+    LibraryService o-- Reservation
+    LibraryCatalog o-- LibraryItem
+    LibraryItem --> ItemType
+    Member --> MemberCategory
+    Loan --> Member
+    Loan --> LibraryItem
+    Reservation --> Member
+    Reservation --> LibraryItem
+}
+
+package "Pattern 2: Strategy" #E0F7FA {
+    interface BorrowingPolicy <<Strategy>> {
+        +getPolicyName(): String
+        +getLoanPeriodDays(): int
+        +getMaxConcurrentLoans(): int
+        +canBorrowItemType(type: ItemType): boolean
+        +calculateDueDate(borrowDate: LocalDate): LocalDate
+    }
+    class StudentBorrowingPolicy <<ConcreteStrategy>>
+    class FacultyBorrowingPolicy <<ConcreteStrategy>>
+    class ShortTermExamPolicy <<ConcreteStrategy>>
+
+    StudentBorrowingPolicy ..|> BorrowingPolicy
+    FacultyBorrowingPolicy ..|> BorrowingPolicy
+    ShortTermExamPolicy ..|> BorrowingPolicy
+}
+
+package "Pattern 3: Observer" #FCE4EC {
+    interface LibraryEventPublisher <<Subject>> {
+        +addObserver(observer: LibraryObserver): void
+        +removeObserver(observer: LibraryObserver): void
+        +notifyObservers(event: LibraryEvent): void
+    }
+    interface LibraryObserver <<Observer>> {
+        +onLibraryEvent(event: LibraryEvent): void
+    }
+    class MemberNotificationObserver <<ConcreteObserver>> {
+        -notifications: List<String>
+    }
+    class AuditLogObserver <<ConcreteObserver>> {
+        -entries: List<String>
+    }
+    class LibraryEvent {
+        -type: LibraryEventType
+        -timestamp: LocalDateTime
+        -memberId: String
+        -itemId: String
+        -details: String
+    }
+
+    LibraryService ..|> LibraryEventPublisher
+    MemberNotificationObserver ..|> LibraryObserver
+    AuditLogObserver ..|> LibraryObserver
+    LibraryEventPublisher o--> LibraryObserver : notifies
+    LibraryObserver ..> LibraryEvent
+}
+
+package "Pattern 4: State" #EDE7F6 {
+    interface ItemState <<State>> {
+        +getStateName(): String
+        +isAvailable(): boolean
+        +borrow(item, member, loan): void
+        +returnItem(item): void
+        +reserve(item, member, reservation): void
+        +cancelReservation(item, member): void
+    }
+    class AvailableState <<ConcreteState>>
+    class BorrowedState <<ConcreteState>>
+    class ReservedState <<ConcreteState>>
+
+    AvailableState ..|> ItemState
+    BorrowedState ..|> ItemState
+    ReservedState ..|> ItemState
+}
+
+package "Pattern 6: Iterator" #E8F5E9 {
+    interface CatalogIterator <<Iterator>> {
+        +hasNext(): boolean
+        +next(): LibraryItem
+        +reset(): void
+    }
+    class AllItemsIterator <<ConcreteIterator>>
+    class AvailableItemsIterator <<ConcreteIterator>>
+    class ItemTypeIterator <<ConcreteIterator>>
+    class KeywordSearchIterator <<ConcreteIterator>>
+
+    AllItemsIterator ..|> CatalogIterator
+    AvailableItemsIterator ..|> CatalogIterator
+    ItemTypeIterator ..|> CatalogIterator
+    KeywordSearchIterator ..|> CatalogIterator
+}
+
+' Cross-package relationships
+Main ..> LibraryController
+Main ..> ScenarioDemoRunner
+LibraryController --> LibraryService : updates/queries
+LibraryController --> LibraryView : renders
+LibraryController --> CommandManager : invokes
+LibraryController ..> LibraryCommand : creates
+BorrowItemCommand --> LibraryService : receiver
+ReturnItemCommand --> LibraryService : receiver
+ReserveItemCommand --> LibraryService : receiver
+CancelReservationCommand --> LibraryService : receiver
+Member --> BorrowingPolicy : delegates policy
+LibraryItem --> ItemState : delegates lifecycle
+LibraryCatalog ..> CatalogIterator : creates
+LibraryView ..> CatalogIterator : consumes
+
+@enduml
