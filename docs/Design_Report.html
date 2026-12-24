@@ -19,11 +19,10 @@
     background: #e2e8f0;
     font-family: "Times New Roman", Times, Georgia, serif;
     color: #111827;
-    font-size: 9.8pt;
-    line-height: 1.3;
+    font-size: 10.4pt;
+    line-height: 1.34;
   }
 
-  /* Exact A4 Sheet Container */
   .page {
     width: 210mm;
     height: 297mm;
@@ -43,7 +42,7 @@
     .page { margin: 0; box-shadow: none; }
   }
 
-  /* ==================== COVER PAGE (Page 1) ==================== */
+  /* ==================== COVER PAGE ==================== */
   .cover-page {
     padding: 22mm 24mm 18mm 24mm;
     display: flex;
@@ -70,310 +69,111 @@
     align-items: center;
     height: 100%;
   }
-  .cover-logo {
-    width: 44mm;
-    height: auto;
-    margin-bottom: 6mm;
-  }
+  .cover-logo { width: 44mm; height: auto; margin-bottom: 6mm; }
   .cover-uni {
-    font-size: 14.5pt;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: #000000;
-    line-height: 1.4;
-    margin-bottom: 10mm;
+    font-size: 14.5pt; font-weight: 700; letter-spacing: 0.5px;
+    color: #000000; line-height: 1.4; margin-bottom: 10mm;
   }
   .cover-title-box {
     width: 100%;
     border-top: 2.2pt solid #1F3864;
     border-bottom: 2.2pt solid #1F3864;
     padding: 6.5mm 4mm;
-    margin-bottom: 4mm;
+    margin-bottom: 5mm;
   }
-  .cover-title {
-    font-size: 20pt;
-    font-weight: 700;
-    color: #000000;
-    margin: 0 0 2mm 0;
-    letter-spacing: 0.3px;
-  }
-  .cover-subtitle {
-    font-size: 12.5pt;
-    font-weight: 600;
-    color: #0B5F9F;
-    margin: 0;
-  }
-  .cover-rev {
-    font-style: italic;
-    color: #4b5563;
-    font-size: 10.5pt;
-    margin-bottom: 10mm;
-  }
-  .cover-course-block {
-    font-size: 11.5pt;
-    line-height: 1.5;
-    margin-bottom: 11mm;
-    color: #111827;
-  }
-  .cover-by-label {
-    font-weight: 700;
-    font-size: 11.5pt;
-    letter-spacing: 0.8px;
-    margin-bottom: 4mm;
-    color: #1F3864;
-  }
-  .cover-team-table {
-    width: 128mm;
-    border-collapse: collapse;
-    margin: 0 auto 12mm auto;
-    font-size: 11.2pt;
-  }
-  .cover-team-table td {
-    padding: 2mm 3mm;
-    border: none;
-    background: transparent !important;
-  }
-  .cover-team-table td.name {
-    text-align: left;
-    font-weight: 600;
-    color: #111827;
-  }
-  .cover-team-table td.sid {
-    text-align: right;
-    font-family: "Times New Roman", serif;
-    color: #1F3864;
-    font-weight: 700;
-  }
+  .cover-title { font-size: 20pt; font-weight: 700; color: #000000; margin: 0 0 2mm 0; letter-spacing: 0.3px; }
+  .cover-subtitle { font-size: 12.5pt; font-weight: 600; color: #0B5F9F; margin: 0; }
+  .cover-course-block { font-size: 11.5pt; line-height: 1.55; margin: 3mm 0 10mm 0; color: #111827; }
+  .cover-by-label { font-weight: 700; font-size: 11.5pt; letter-spacing: 0.8px; margin-bottom: 4mm; color: #1F3864; }
+  .cover-team-table { width: 128mm; border-collapse: collapse; margin: 0 auto 12mm auto; font-size: 11.2pt; }
+  .cover-team-table td { padding: 2mm 3mm; border: none; background: transparent !important; }
+  .cover-team-table td.name { text-align: left; font-weight: 600; color: #111827; }
+  .cover-team-table td.sid { text-align: right; color: #1F3864; font-weight: 700; }
   .cover-meta-box {
-    border: 1pt solid #0B5F9F;
-    background: rgba(238, 244, 250, 0.88);
-    padding: 3.5mm 7mm;
-    border-radius: 3px;
-    font-size: 10pt;
-    color: #073F6B;
-    margin-bottom: auto;
+    border: 1pt solid #0B5F9F; background: rgba(238, 244, 250, 0.9);
+    padding: 3.5mm 7mm; border-radius: 3px; font-size: 10pt; color: #073F6B; margin-bottom: auto;
   }
-  .cover-footer-loc {
-    font-size: 12pt;
-    font-weight: 700;
-    color: #000000;
-    margin-top: 8mm;
-    padding-bottom: 3mm;
-  }
+  .cover-footer-loc { font-size: 12pt; font-weight: 700; color: #000000; margin-top: 8mm; padding-bottom: 3mm; }
 
-  /* ==================== CONTENT PAGES (Pages 2-5) ==================== */
-  .content-page {
-    padding: 28mm 20mm 21mm 22mm;
-  }
+  /* ==================== CONTENT PAGES ==================== */
+  .content-page { padding: 28mm 20mm 21mm 22mm; }
   .page-header {
-    position: absolute;
-    top: 8mm;
-    left: 22mm;
-    right: 20mm;
-    height: 16.5mm;
-    border-bottom: 1.2pt solid #1F3864;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1.5mm;
+    position: absolute; top: 8mm; left: 22mm; right: 20mm; height: 16.5mm;
+    border-bottom: 1.2pt solid #1F3864; display: flex; justify-content: space-between;
+    align-items: center; padding-bottom: 1.5mm;
   }
-  .hdr-left {
-    font-size: 8.5pt;
-    line-height: 1.28;
-    color: #111827;
-  }
-  .hdr-uni {
-    font-weight: 700;
-    color: #1F3864;
-    font-size: 9pt;
-  }
-  .hdr-logo {
-    height: 13mm;
-    width: auto;
-  }
+  .hdr-left { font-size: 8.5pt; line-height: 1.28; color: #111827; }
+  .hdr-uni { font-weight: 700; color: #1F3864; font-size: 9pt; }
+  .hdr-logo { height: 13mm; width: auto; }
   .page-footer {
-    position: absolute;
-    bottom: 9mm;
-    left: 22mm;
-    right: 20mm;
-    height: 8mm;
-    border-top: 1pt solid #1F3864;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 8.8pt;
-    color: #374151;
-    padding-top: 1.2mm;
+    position: absolute; bottom: 9mm; left: 22mm; right: 20mm; height: 8mm;
+    border-top: 1pt solid #1F3864; display: flex; justify-content: space-between;
+    align-items: center; font-size: 8.8pt; color: #374151; padding-top: 1.2mm;
   }
   .ftr-title { font-style: italic; }
   .ftr-page { font-weight: 700; color: #1F3864; }
 
-  /* Headings matching ASU-ENG Word Template */
   h1.section-title {
-    font-size: 13pt;
-    font-weight: 700;
-    color: #000000;
-    border-bottom: 1.3pt solid #1F3864;
-    padding-bottom: 1mm;
-    margin: 0 0 2.5mm 0;
+    font-size: 13.5pt; font-weight: 700; color: #000000;
+    border-bottom: 1.3pt solid #1F3864; padding-bottom: 1.2mm; margin: 0 0 3mm 0;
   }
-  h1.section-title.spaced {
-    margin-top: 4mm;
-  }
-  h2.sub-title {
-    font-size: 10.5pt;
-    font-weight: 700;
-    color: #1F3864;
-    margin: 2.8mm 0 1mm 0;
-  }
-  p {
-    margin: 0 0 2mm 0;
-    text-align: justify;
-  }
-  ul, ol {
-    margin: 0.8mm 0 2mm 5mm;
-    padding: 0;
-  }
-  li {
-    margin-bottom: 0.65mm;
-    text-align: justify;
-  }
+  h1.section-title.spaced { margin-top: 4.5mm; }
+  h2.sub-title { font-size: 11pt; font-weight: 700; color: #1F3864; margin: 3.2mm 0 1.2mm 0; }
+  p { margin: 0 0 2.2mm 0; text-align: justify; }
+  ul, ol { margin: 0.8mm 0 2.2mm 5mm; padding: 0; }
+  li { margin-bottom: 0.9mm; text-align: justify; }
 
-  /* ASU-ENG Style Tables */
-  .table-caption {
-    text-align: center;
-    font-size: 8.8pt;
-    font-weight: 700;
-    color: #1F3864;
-    margin: 1.4mm 0 0.8mm 0;
-  }
-  table.asu-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.2pt;
-    line-height: 1.2;
-    margin-bottom: 2mm;
-  }
+  .table-caption { text-align: center; font-size: 9.2pt; font-weight: 700; color: #1F3864; margin: 2mm 0 1mm 0; }
+  table.asu-table { width: 100%; border-collapse: collapse; font-size: 8.7pt; line-height: 1.24; margin-bottom: 2.8mm; }
   table.asu-table th {
-    background: #D9E2F3;
-    color: #073F6B;
-    font-weight: 700;
-    border: 0.7pt solid #8EA9DB;
-    padding: 1mm 1.6mm;
-    text-align: left;
+    background: #D9E2F3; color: #073F6B; font-weight: 700;
+    border: 0.7pt solid #8EA9DB; padding: 1.3mm 1.8mm; text-align: left;
   }
   table.asu-table td {
-    border: 0.6pt solid #B4C6E7;
-    padding: 0.85mm 1.6mm;
-    vertical-align: top;
-    text-align: left;
+    border: 0.6pt solid #B4C6E7; padding: 1.1mm 1.8mm; vertical-align: top; text-align: left;
   }
-  table.asu-table tr:nth-child(even) td {
-    background: #F5F8FC;
-  }
+  table.asu-table tr:nth-child(even) td { background: #F5F8FC; }
 
-  /* ASU-ENG Gold Note Callout (matches Template Page 6) */
   .asu-note {
-    background: #FFF9E6;
-    border: 1pt solid #B78A00;
-    border-left: 3.5pt solid #B78A00;
-    padding: 2mm 3mm;
-    margin: 2.2mm 0 2.5mm 0;
-    font-size: 8.9pt;
-    line-height: 1.28;
-    text-align: justify;
+    background: #FFF9E6; border: 1pt solid #B78A00; border-left: 3.5pt solid #B78A00;
+    padding: 2.2mm 3.2mm; margin: 2.4mm 0 2.8mm 0; font-size: 9.2pt; line-height: 1.3; text-align: justify;
   }
   .asu-note strong { color: #7C5B00; }
 
-  /* Pattern Cards Grid */
-  .pattern-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5mm;
-    margin: 2mm 0 2mm 0;
-  }
-  .pattern-card {
-    border: 0.8pt solid #B4C6E7;
-    border-top: 2.2pt solid #0B5F9F;
-    background: #F8FAFD;
-    padding: 2mm 2.5mm;
-    border-radius: 2px;
-  }
-  .pattern-card.breadth {
-    border-top-color: #1F3864;
-  }
-  .pattern-card h3 {
-    font-size: 9.4pt;
-    font-weight: 700;
-    color: #073F6B;
-    margin: 0 0 1mm 0;
-  }
-  .pattern-card p {
-    font-size: 8.5pt;
-    margin: 0 0 1mm 0;
-    line-height: 1.25;
-    text-align: justify;
-  }
-  .pattern-card p:last-child { margin-bottom: 0; }
   .tag {
-    display: inline-block;
-    font-family: Calibri, Arial, sans-serif;
-    font-size: 7pt;
-    font-weight: 700;
-    padding: 0.3mm 1.4mm;
-    border-radius: 2px;
-    color: #ffffff;
-    background: #0B5F9F;
-    vertical-align: middle;
-    margin-left: 1.2mm;
+    display: inline-block; font-family: Calibri, Arial, sans-serif; font-size: 7.4pt; font-weight: 700;
+    padding: 0.4mm 1.6mm; border-radius: 2px; color: #ffffff; background: #0B5F9F; vertical-align: middle; margin-left: 1.5mm;
   }
   .tag.breadth { background: #F0582B; }
 
   code {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.9pt;
-    background: #EEF4FA;
-    color: #073F6B;
-    padding: 0.1mm 0.8mm;
-    border-radius: 2px;
+    font-family: Consolas, "Courier New", monospace; font-size: 8.3pt;
+    background: #EEF4FA; color: #073F6B; padding: 0.1mm 0.9mm; border-radius: 2px;
   }
   pre.code-block {
-    background: #F4F7FB;
-    border: 0.8pt solid #B4C6E7;
-    border-left: 3pt solid #0B5F9F;
-    padding: 1.8mm 2.6mm;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.6pt;
-    line-height: 1.28;
-    color: #0F172A;
-    margin: 1.5mm 0 2mm 0;
-    white-space: pre-wrap;
+    background: #F4F7FB; border: 0.8pt solid #B4C6E7; border-left: 3pt solid #0B5F9F;
+    padding: 2mm 2.8mm; font-family: Consolas, "Courier New", monospace; font-size: 7.7pt;
+    line-height: 1.3; color: #0F172A; margin: 1.6mm 0 2.4mm 0; white-space: pre-wrap;
+  }
+  pre.console-out {
+    background: #0F172A; color: #E2E8F0; border-radius: 3px; border-left: 3pt solid #38BDF8;
+    padding: 2.2mm 3mm; font-family: Consolas, "Courier New", monospace; font-size: 7.1pt;
+    line-height: 1.28; margin: 1.5mm 0 2mm 0; white-space: pre-wrap;
   }
 
-  /* Figure Box */
   .figure-box {
-    border: 0.8pt solid #B4C6E7;
-    background: #ffffff;
-    padding: 2.5mm;
-    text-align: center;
-    margin: 2mm 0 1.5mm 0;
+    border: 0.8pt solid #B4C6E7; background: #ffffff; padding: 1.8mm;
+    text-align: center; margin: 1.6mm 0 1mm 0;
   }
-  .figure-box img {
-    width: 100%;
-    max-height: 122mm;
-    object-fit: contain;
-  }
-  .figure-caption {
-    text-align: center;
-    font-size: 9.5pt;
-    margin-bottom: 3.5mm;
-    color: #1F3864;
-  }
+  .figure-box img { width: 100%; height: auto; object-fit: contain; }
+  .figure-box.pattern-fig img { max-height: 58mm; }
+  .figure-box.full-uml img { max-height: 126mm; }
+  .figure-caption { text-align: center; font-size: 9pt; margin-bottom: 2.5mm; color: #1F3864; }
 </style>
 </head>
 <body>
 
-<!-- ==================== PAGE 1: OFFICIAL ASU-ENG COVER PAGE ==================== -->
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
 <section class="page cover-page">
   <img src="assets/asu_eng_dome.svg" class="cover-dome" alt="">
   <div class="cover-content">
@@ -387,10 +187,10 @@
 
     <div class="cover-title-box">
       <div class="cover-title">SMART CAMPUS LIBRARY SERVICES</div>
-      <div class="cover-subtitle">Scenario A — Software Design Patterns Project Report</div>
+      <div class="cover-subtitle">Scenario A — Complete Software Design Patterns Project Report</div>
     </div>
 
-    <div class="cover-course-block" style="margin-top: 4mm;">
+    <div class="cover-course-block">
       <strong>CSE336s Software Design Patterns</strong> &mdash; Course Project Report<br>
       <span style="font-size:10.5pt; color:#0B5F9F;">
         <strong>GitHub Repository:</strong>
@@ -408,7 +208,7 @@
     </table>
 
     <div class="cover-meta-box">
-      <strong>Implemented Patterns (6):</strong> MVC &bull; Strategy &bull; Observer &bull; State &bull; Command &bull; Iterator<br>
+      <strong>Implemented Patterns (6):</strong> MVC &bull; Strategy &bull; Observer (Push) &bull; State &bull; Command &bull; Iterator<br>
       <strong>Platform:</strong> Java / Apache NetBeans (Java 8+ Compatible; Verified on JDK 24.0.2 &bull; 26/26 Tests Passing)
     </div>
 
@@ -416,7 +216,7 @@
   </div>
 </section>
 
-<!-- ==================== PAGE 2: PROBLEM OVERVIEW & SIX DESIGN PROBLEMS ==================== -->
+<!-- ==================== PAGE 2: PROBLEM OVERVIEW & REQUIREMENTS ==================== -->
 <section class="page content-page">
   <div class="page-header">
     <div class="hdr-left">
@@ -427,150 +227,54 @@
     <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
   </div>
 
-  <h1 class="section-title">1. Problem Overview &amp; Scenario A Scope</h1>
+  <h1 class="section-title">1. Problem Overview &amp; Functional Requirements</h1>
+
+  <h2 class="sub-title">1.1 Domain Context &amp; Design Goals</h2>
   <p>
-    Campus libraries manage the circulation of books, reference materials, and academic journals across student and faculty members. In a naive procedural design, console I/O, borrowing limits, item availability checks, request logging, catalog filtering, and member notifications become tightly tangled inside one class. The <strong>Smart Campus Library Services</strong> application (Scenario A) solves this with a clean, modular Java architecture that satisfies every Scenario A requirement: maintaining an identifiable catalog (ID, title, author, type, lifecycle state), registering members, searching/filtering the catalog, borrowing and returning items under interchangeable policies, reserving and cancelling holds on unavailable items, undoing accidental actions, notifying independent listeners, and rejecting all invalid operations.
+    Campus libraries coordinate the circulation of books, reference materials, and academic journals across distinct categories of members (students and faculty). Even in a compact in-memory Java application, mixing console input/output, membership borrowing rules, item availability transitions, reservation holds, undoable circulation actions, catalog search queries, and member notifications inside a single procedural class produces rigid, untestable code that violates the Single Responsibility and Open/Closed Principles.
+  </p>
+  <p>
+    The <strong>Smart Campus Library Services</strong> application solves these problems by integrating <strong>six purposeful object-oriented design patterns</strong> into one cohesive Java/NetBeans project. Three patterns fulfill the compulsory requirement (<strong>MVC</strong>, <strong>Strategy</strong>, <strong>Observer</strong>) and three additional patterns (<strong>State</strong>, <strong>Command</strong>, <strong>Iterator</strong>) are all drawn from the breadth list (exceeding the minimum of two). No external libraries, databases, or unnecessary UI bloat are used; every class serves a real architectural responsibility and is exercised by the live demonstration and automated verification suite.
   </p>
 
-  <div class="asu-note">
-    <strong>Rubric &amp; Breadth Compliance:</strong> Implements <strong>6</strong> real, integrated patterns: 3 compulsory (<strong>MVC</strong>, <strong>Strategy</strong>, <strong>Observer [Push]</strong>) + 3 additional from the breadth list (<strong>State</strong>, <strong>Command</strong>, <strong>Iterator</strong> — exceeding the minimum of 2). All 40 Java source/test files are hosted on GitHub (see cover link), compile cleanly with zero external dependencies, and pass <strong>26/26</strong> automated assertions.
-  </div>
-
-  <h1 class="section-title spaced">2. Six Design Problems &amp; Pattern Rationales</h1>
-  <p>
-    Each design pattern was selected to solve a concrete structural or behavioral problem in the Library Services domain rather than added for artificial complexity:
-  </p>
-
-  <div class="pattern-grid">
-    <div class="pattern-card">
-      <h3>2.1 Presentation &amp; Logic Coupling <span class="tag">MVC</span></h3>
-      <p><strong>Problem:</strong> Mixing <code>System.out</code> formatting and <code>Scanner</code> menus with circulation rules blocks automated testing and prevents replacing the console UI.</p>
-      <p><strong>Solution:</strong> Strict MVC separation into <code>LibraryService</code> (Model), <code>LibraryView</code> / <code>ConsoleLibraryView</code> (View), and <code>LibraryController</code> (Controller).</p>
-    </div>
-
-    <div class="pattern-card">
-      <h3>2.2 Varying Borrowing Rules <span class="tag">STRATEGY</span></h3>
-      <p><strong>Problem:</strong> Loan periods, max concurrent loans, and <code>REFERENCE</code> item access vary by membership category and exam periods; hardcoding <code>if/else</code> violates OCP.</p>
-      <p><strong>Solution:</strong> <code>BorrowingPolicy</code> interface with <code>StudentBorrowingPolicy</code> (14d/2), <code>FacultyBorrowingPolicy</code> (30d/5), and <code>ShortTermExamPolicy</code> (3d/1), swappable at runtime.</p>
-    </div>
-
-    <div class="pattern-card">
-      <h3>2.3 Decoupled Event Reactions <span class="tag">OBSERVER</span></h3>
-      <p><strong>Problem:</strong> Loans, returns, reservations, pickup alerts, and rejected attempts must trigger independent components without hardcoding logging or messaging in the model.</p>
-      <p><strong>Solution:</strong> <code>LibraryService</code> implements <code>LibraryEventPublisher</code> and broadcasts immutable <code>LibraryEvent</code> records to <code>MemberNotificationObserver</code> and <code>AuditLogObserver</code>.</p>
-    </div>
-
-    <div class="pattern-card breadth">
-      <h3>2.4 Item Lifecycle &amp; Validation <span class="tag breadth">STATE</span></h3>
-      <p><strong>Problem:</strong> Valid operations depend on whether an item is <code>AVAILABLE</code>, <code>BORROWED</code>, or <code>RESERVED (HOLD)</code>; scattered status switches invite illegal transitions.</p>
-      <p><strong>Solution:</strong> <code>LibraryItem</code> delegates operations to <code>ItemState</code> (<code>AvailableState</code>, <code>BorrowedState</code>, <code>ReservedState</code>), enforcing valid transitions and clean rejections.</p>
-    </div>
-
-    <div class="pattern-card breadth">
-      <h3>2.5 Reversible Circulation Desk Actions <span class="tag breadth">COMMAND</span></h3>
-      <p><strong>Problem:</strong> Circulation operations require uniform execution logging and reliable reversal when a librarian cancels a reservation or checks out an item by mistake.</p>
-      <p><strong>Solution:</strong> <code>BorrowItemCommand</code>, <code>ReturnItemCommand</code>, <code>ReserveItemCommand</code>, and <code>CancelReservationCommand</code> execute through <code>CommandManager</code> with full history and <code>undo()</code>.</p>
-    </div>
-
-    <div class="pattern-card breadth">
-      <h3>2.6 Encapsulated Catalog Search <span class="tag breadth">ITERATOR</span></h3>
-      <p><strong>Problem:</strong> Views need multiple catalog traversals (all items, available only, by type, keyword search) without exposing <code>LibraryCatalog</code>'s internal <code>LinkedHashMap</code>.</p>
-      <p><strong>Solution:</strong> <code>LibraryCatalog</code> exposes <code>CatalogIterator</code> factories (<code>AllItemsIterator</code>, <code>AvailableItemsIterator</code>, <code>ItemTypeIterator</code>, <code>KeywordSearchIterator</code>).</p>
-    </div>
-  </div>
-
-  <div class="page-footer">
-    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
-    <span class="ftr-page">Page 2</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 3: ROLE MAPPING & INTERACTION WALKTHROUGH ==================== -->
-<section class="page content-page">
-  <div class="page-header">
-    <div class="hdr-left">
-      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
-      Computer and Systems Engineering Department<br>
-      CSE336s Software Design Patterns | Fall 2026
-    </div>
-    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
-  </div>
-
-  <h1 class="section-title">3. Traceability: Mapping Pattern Roles to Concrete Code</h1>
-  <p>
-    Table 1 maps every architectural and GoF pattern role directly to its concrete Java interface or class in the submitted source tree, ensuring complete traceability between UML, documentation, and executable code.
-  </p>
-
-  <div class="table-caption">Table 1: Complete Mapping of All Six Design Patterns to Concrete Classes</div>
+  <h2 class="sub-title">1.2 Scenario A Functional Requirements Traceability</h2>
+  <div class="table-caption">Table 1: Complete Traceability of Scenario A Requirements to Implementation</div>
   <table class="asu-table">
     <thead>
       <tr>
-        <th style="width:14%;">Pattern</th>
-        <th style="width:22%;">GoF / Architectural Role</th>
-        <th style="width:42%;">Concrete Interface / Class</th>
-        <th style="width:22%;">Java Package</th>
+        <th style="width:36%;">Scenario A Requirement</th>
+        <th style="width:44%;">Concrete Implementation in Code</th>
+        <th style="width:20%;">Pattern(s) Used</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><strong>1. MVC</strong></td>
-        <td>Model<br>View (Interface / Concrete)<br>Controller</td>
-        <td><code>LibraryService</code>, <code>LibraryCatalog</code>, <code>LibraryItem</code>, <code>Member</code>, <code>Loan</code>, <code>Reservation</code><br><code>LibraryView</code>, <code>ConsoleLibraryView</code><br><code>LibraryController</code></td>
-        <td><code>library.model</code><br><code>library.view</code><br><code>library.controller</code></td>
-      </tr>
-      <tr>
-        <td><strong>2. Strategy</strong></td>
-        <td>Context<br>Strategy Interface<br>Concrete Strategies</td>
-        <td><code>Member</code> (evaluated in <code>LibraryService.borrowItem</code>)<br><code>BorrowingPolicy</code><br><code>StudentBorrowingPolicy</code>, <code>FacultyBorrowingPolicy</code>, <code>ShortTermExamPolicy</code></td>
-        <td><code>library.model</code><br><code>library.strategy</code><br><code>library.strategy</code></td>
-      </tr>
-      <tr>
-        <td><strong>3. Observer</strong></td>
-        <td>Subject (Interface / Concrete)<br>Observer Interface<br>Concrete Observers<br>Event Payload</td>
-        <td><code>LibraryEventPublisher</code>, <code>LibraryService</code><br><code>LibraryObserver</code><br><code>MemberNotificationObserver</code>, <code>AuditLogObserver</code><br><code>LibraryEvent</code>, <code>LibraryEventType</code></td>
-        <td><code>library.observer</code>, <code>.model</code><br><code>library.observer</code><br><code>library.observer</code><br><code>library.observer</code></td>
-      </tr>
-      <tr>
-        <td><strong>4. State</strong></td>
-        <td>Context<br>State Interface<br>Concrete States</td>
-        <td><code>LibraryItem</code><br><code>ItemState</code><br><code>AvailableState</code>, <code>BorrowedState</code>, <code>ReservedState</code></td>
-        <td><code>library.model</code><br><code>library.state</code><br><code>library.state</code></td>
-      </tr>
-      <tr>
-        <td><strong>5. Command</strong></td>
-        <td>Invoker<br>Command Interface<br>Concrete Commands<br>Receiver</td>
-        <td><code>CommandManager</code> (history + undo stack)<br><code>LibraryCommand</code> (+ <code>CommandResult</code>)<br><code>BorrowItemCommand</code>, <code>ReturnItemCommand</code>, <code>ReserveItemCommand</code>, <code>CancelReservationCommand</code><br><code>LibraryService</code></td>
-        <td><code>library.command</code><br><code>library.command</code><br><code>library.command</code><br><code>library.model</code></td>
-      </tr>
-      <tr>
-        <td><strong>6. Iterator</strong></td>
-        <td>Aggregate<br>Iterator Interface<br>Concrete Iterators</td>
-        <td><code>LibraryCatalog</code><br><code>CatalogIterator</code><br><code>AllItemsIterator</code>, <code>AvailableItemsIterator</code>, <code>ItemTypeIterator</code>, <code>KeywordSearchIterator</code></td>
-        <td><code>library.model</code><br><code>library.iterator</code><br><code>library.iterator</code></td>
-      </tr>
+      <tr><td>Maintain catalog with ID, title, author, type, and availability/state</td><td><code>LibraryCatalog</code> (<code>LinkedHashMap</code>) + <code>LibraryItem</code> + <code>ItemType</code> (<code>BOOK</code>, <code>REFERENCE</code>, <code>JOURNAL</code>)</td><td>MVC, Iterator, State</td></tr>
+      <tr><td>Register members and allow searching or listing catalog items</td><td><code>LibraryService.registerMember()</code> + <code>AllItems-</code>, <code>AvailableItems-</code>, <code>ItemType-</code>, <code>KeywordSearchIterator</code></td><td>MVC, Iterator</td></tr>
+      <tr><td>Borrow available item, return borrowed item, view active loans</td><td><code>BorrowItemCommand</code>, <code>ReturnItemCommand</code>, <code>LibraryService.getActiveLoans()</code></td><td>Command, State, MVC</td></tr>
+      <tr><td>Request or cancel a reservation on an unavailable item</td><td><code>ReserveItemCommand</code>, <code>CancelReservationCommand</code>, <code>BorrowedState</code> &rarr; <code>ReservedState</code></td><td>Command, State</td></tr>
+      <tr><td>Apply at least two interchangeable borrowing policies</td><td><code>StudentBorrowingPolicy</code> (14d/2), <code>FacultyBorrowingPolicy</code> (30d/5), <code>ShortTermExamPolicy</code> (3d/1)</td><td>Strategy</td></tr>
+      <tr><td>Inform independent components when loans/reservations change</td><td><code>MemberNotificationObserver</code> (incl. <code>[PICKUP ALERT]</code>) &amp; <code>AuditLogObserver</code></td><td>Observer (Push)</td></tr>
+      <tr><td>Reject invalid operations clearly and audit them</td><td>Two-layer validation (Strategy policy checks + State transition guards) + <code>OPERATION_REJECTED</code></td><td>Strategy, State, Observer</td></tr>
+      <tr><td>Reversible circulation desk actions &amp; execution log</td><td><code>CommandManager</code> undo stack + <code>undoBorrow/Return/Reserve/CancelReservation()</code></td><td>Command</td></tr>
     </tbody>
   </table>
 
-  <h1 class="section-title spaced">4. Coherent End-to-End Pattern Collaboration</h1>
+  <h2 class="sub-title">1.3 Package Organization &amp; Architectural Overview</h2>
   <p>
-    Rather than existing as isolated textbook snippets, all six patterns cooperate during every circulation workflow. Consider the scenario where student <code>M101</code> returns book <code>BK-01</code> while student <code>M102</code> holds an active reservation on it, and <code>M102</code> subsequently picks it up:
+    The project is organized into nine cohesive packages under <code>src/library/</code>: <code>library.model</code> (domain entities and <code>LibraryService</code>), <code>library.view</code> (console presentation), <code>library.controller</code> (request orchestration), <code>library.strategy</code>, <code>library.observer</code>, <code>library.state</code>, <code>library.command</code>, <code>library.iterator</code>, and <code>library.demo</code> (reproducible 6-pattern demo), plus <code>test/library/LibrarySystemTest.java</code>.
   </p>
-  <ol>
-    <li><strong>MVC Entry:</strong> <code>LibraryController.returnItem("BK-01")</code> receives the request from <code>Main</code> or <code>ScenarioDemoRunner</code> without touching domain internals directly.</li>
-    <li><strong>Command Execution:</strong> The controller instantiates <code>ReturnItemCommand</code> and passes it to <code>CommandManager.executeCommand()</code>, which records the command on its undo stack and execution log.</li>
-    <li><strong>State Transition:</strong> <code>ReturnItemCommand.execute()</code> calls <code>LibraryService.returnItem("BK-01")</code>, which delegates to <code>LibraryItem.returnItem()</code> &rarr; <code>BorrowedState.returnItem()</code>. Because <code>BK-01</code> has an active reservation for <code>M102</code>, <code>BorrowedState</code> transitions the item directly into <code>ReservedState</code> (<code>RESERVED (HOLD)</code>) rather than <code>AvailableState</code>.</li>
-    <li><strong>Observer Broadcast:</strong> <code>LibraryService</code> notifies both observers with <code>ITEM_RETURNED</code> and <code>RESERVED_ITEM_READY</code>. <code>MemberNotificationObserver</code> generates a targeted <code>[PICKUP ALERT -&gt; M102]</code>, while <code>AuditLogObserver</code> appends timestamped audit entries.</li>
-    <li><strong>Strategy Enforcement:</strong> When <code>M102</code> borrows the held item, <code>LibraryService</code> checks <code>M102</code>'s active <code>BorrowingPolicy</code> for loan limit, allowed <code>ItemType</code>, and calculated due date before <code>ReservedState.borrow()</code> verifies that <code>M102</code> is the reserving member and transitions to <code>BorrowedState</code>.</li>
-    <li><strong>Iterator Rendering:</strong> <code>LibraryController</code> displays updated catalog views by passing <code>AllItemsIterator</code> or <code>AvailableItemsIterator</code> to <code>LibraryView.showCatalog()</code>.</li>
-  </ol>
+
+  <div class="asu-note">
+    <strong>Why <code>LibraryService</code> Is Not a God Class:</strong> Although <code>LibraryService</code> acts as the central application hub (MVC Model, Observer Subject, and Command Receiver), it delegates every varying rule to dedicated pattern classes—borrowing limits to <code>BorrowingPolicy</code>, lifecycle validation to <code>ItemState</code>, catalog filtering to <code>CatalogIterator</code>, alerts/logging to <code>LibraryObserver</code>, and undo tracking to <code>CommandManager</code>.
+  </div>
 
   <div class="page-footer">
     <span class="ftr-title">Smart Campus Library Services — Design Report</span>
-    <span class="ftr-page">Page 3</span>
+    <span class="ftr-page">Page 2 of 10</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 4: UML CLASS DIAGRAM ==================== -->
+<!-- ==================== PAGE 3: MVC & STRATEGY PATTERNS ==================== -->
 <section class="page content-page">
   <div class="page-header">
     <div class="hdr-left">
@@ -581,33 +285,147 @@
     <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
   </div>
 
-  <h1 class="section-title">5. UML Class Diagram &amp; Architectural Boundaries</h1>
+  <h1 class="section-title">2. Compulsory Design Patterns (Part 1: MVC &amp; Strategy)</h1>
+
+  <h2 class="sub-title">2.1 Model-View-Controller (MVC) <span class="tag">COMPULSORY</span></h2>
   <p>
-    Figure 1 illustrates the complete object-oriented architecture of Smart Campus Library Services. Dashed blue boundaries highlight the <strong>MVC</strong> separation (<code>library.view</code>, <code>library.controller</code>, and <code>library.model</code>), while color-coded packages group the five supporting patterns (<strong>Strategy</strong>, <strong>Observer</strong>, <strong>State</strong>, <strong>Command</strong>, and <strong>Iterator</strong>) with explicit UML stereotypes, interface realizations, compositions, aggregations, and delegation arrows.
+    <strong>Design Problem:</strong> Embedding <code>System.out.println</code> formatting and <code>Scanner</code> menus inside domain classes blocks unit testing and makes replacing the console interface impossible without rewriting circulation logic.
+    <strong>Solution:</strong> <code>LibraryService</code> (Model) contains zero I/O; <code>ConsoleLibraryView</code> implements the <code>LibraryView</code> interface (View) with zero business rules; <code>LibraryController</code> (Controller) translates user/demo intents into commands and updates the View via its interface (Dependency Inversion).
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/01_mvc_pattern.svg" alt="MVC Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 1:</strong> MVC Pattern — strict boundary separation between <code>library.view</code>, <code>library.controller</code>, and <code>library.model</code>.</div>
+
+  <h2 class="sub-title">2.2 Strategy Pattern — Swappable Borrowing Policies <span class="tag">COMPULSORY</span></h2>
+  <p>
+    <strong>Design Problem:</strong> Loan duration, concurrent loan limits, and <code>REFERENCE</code> item access differ by member category and academic periods (e.g., exam week). Subclassing <code>Member</code> prevents runtime policy changes, while <code>if/else</code> blocks violate the Open/Closed Principle.
+    <strong>Solution:</strong> <code>Member</code> holds a swappable <code>BorrowingPolicy</code> strategy via composition. <code>LibraryService.borrowItem()</code> evaluates the policy and snapshots <code>policyApplied</code> onto each <code>Loan</code>; <code>updateMemberPolicy()</code> swaps policies live at runtime.
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/02_strategy_pattern.svg" alt="Strategy Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 2:</strong> Strategy Pattern — <code>Member</code> delegates borrowing rules to <code>StudentBorrowingPolicy</code>, <code>FacultyBorrowingPolicy</code>, or <code>ShortTermExamPolicy</code>.</div>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 3 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: OBSERVER & STATE PATTERNS ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">3. Observer (Compulsory) &amp; State (Additional — Breadth)</h1>
+
+  <h2 class="sub-title">3.1 Observer Pattern — Push-Model Event Broadcasting <span class="tag">COMPULSORY</span></h2>
+  <p>
+    <strong>Design Problem:</strong> Circulation actions and rejected operations must inform multiple independent subsystems (member notices + timestamped audit log) without hardcoding those dependencies inside <code>LibraryService</code>.
+    <strong>Solution (Push Model):</strong> <code>LibraryService</code> implements <code>LibraryEventPublisher</code> and pushes an immutable <code>LibraryEvent</code> DTO (<code>type</code>, <code>timestamp</code>, <code>memberId</code>, <code>itemId</code>, <code>details</code>) to every <code>LibraryObserver</code>. Push was chosen over Pull because observers need zero reference back to <code>LibraryService</code> and transient events (like <code>OPERATION_REJECTED</code>) are point-in-time records. Each observer reacts independently: <code>MemberNotificationObserver</code> generates member confirmations and <code>[PICKUP ALERT]</code> notices (ignoring rejections), while <code>AuditLogObserver</code> records every event including rejections.
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/03_observer_pattern.svg" alt="Observer Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 3:</strong> Observer Pattern (Push Model) — <code>LibraryService</code> broadcasts <code>LibraryEvent</code> records to two independent observers.</div>
+
+  <h2 class="sub-title">3.2 State Pattern — Item Lifecycle &amp; Transition Guards <span class="tag breadth">ADDITIONAL (BREADTH)</span></h2>
+  <p>
+    <strong>Design Problem:</strong> Operations on a <code>LibraryItem</code> behave differently across <code>AVAILABLE</code>, <code>BORROWED</code>, and <code>RESERVED (HOLD)</code> states; scattering <code>switch(status)</code> checks across methods invites invalid transitions.
+    <strong>Solution:</strong> <code>LibraryItem</code> delegates <code>borrow()</code>, <code>returnItem()</code>, <code>reserve()</code>, and <code>cancelReservation()</code> to its current <code>ItemState</code>. Unlike Strategy (swapped externally by the client), concrete states manage transitions internally—e.g., <code>BorrowedState.returnItem()</code> inspects whether an active reservation exists and transitions directly to <code>ReservedState</code> rather than <code>AvailableState</code>.
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/04_state_pattern.svg" alt="State Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 4:</strong> State Pattern — <code>AvailableState</code>, <code>BorrowedState</code>, and <code>ReservedState</code> enforce valid transitions and reject illegal operations.</div>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 4 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: COMMAND & ITERATOR PATTERNS ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">4. Command &amp; Iterator Patterns (Additional — Breadth)</h1>
+
+  <h2 class="sub-title">4.1 Command Pattern — Encapsulated Requests, History &amp; Undo <span class="tag breadth">ADDITIONAL (BREADTH)</span></h2>
+  <p>
+    <strong>Design Problem:</strong> Direct controller-to-service method calls provide no uniform execution log and no way to reverse accidental circulation actions (e.g., cancelling a reservation by mistake).
+    <strong>Solution:</strong> Each circulation request is encapsulated as a <code>LibraryCommand</code> (<code>BorrowItemCommand</code>, <code>ReturnItemCommand</code>, <code>ReserveItemCommand</code>, <code>CancelReservationCommand</code>) holding a reference to the Receiver (<code>LibraryService</code>) plus pre-execution snapshots (<code>previousState</code>, <code>previousReservation</code>). <code>CommandManager</code> (Invoker) executes commands, records <code>[OK]</code>/<code>[FAIL]</code>/<code>[UNDO]</code> entries, and pushes only <em>successful</em> commands onto its <code>undoStack</code> so failed attempts never corrupt undo history.
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/05_command_pattern.svg" alt="Command Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 5:</strong> Command Pattern — <code>LibraryController</code> creates commands, <code>CommandManager</code> invokes/undoes them, and <code>LibraryService</code> acts as Receiver.</div>
+
+  <h2 class="sub-title">4.2 Iterator Pattern — Encapsulated Catalog Traversal <span class="tag breadth">ADDITIONAL (BREADTH)</span></h2>
+  <p>
+    <strong>Design Problem:</strong> Views need four distinct catalog traversals (all items, available-only, by <code>ItemType</code>, and keyword search) without exposing <code>LibraryCatalog</code>'s internal <code>LinkedHashMap</code> or letting clients mutate it.
+    <strong>Solution:</strong> <code>LibraryCatalog</code> (Aggregate) provides factory methods returning <code>CatalogIterator</code> implementations (<code>AllItemsIterator</code>, <code>AvailableItemsIterator</code>, <code>ItemTypeIterator</code>, <code>KeywordSearchIterator</code>). Each iterator snapshots <code>items.values()</code> to prevent <code>ConcurrentModificationException</code> and supports <code>reset()</code>, while <code>LibraryService</code> exposes one-line delegation methods (Law of Demeter) so <code>ConsoleLibraryView.showCatalog()</code> renders any view with a single <code>while (it.hasNext())</code> loop.
+  </p>
+  <div class="figure-box pattern-fig">
+    <img src="uml/06_iterator_pattern.svg" alt="Iterator Pattern UML">
+  </div>
+  <div class="figure-caption"><strong>Figure 6:</strong> Iterator Pattern — four concrete <code>CatalogIterator</code> implementations decouple catalog queries from internal map storage.</div>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 5 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: FULL SYSTEM UML & DESIGN QUALITY ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">5. Integrated System UML Class Diagram &amp; Design Quality</h1>
+  <p>
+    Figure 7 presents the complete integrated UML class diagram of Smart Campus Library Services, combining the MVC package boundaries (dashed blue) with all five supporting behavioral/structural patterns (Strategy, Observer, State, Command, and Iterator). Every class, interface, stereotype, and relationship shown in Figure 7 directly corresponds to compiled Java code in the repository.
   </p>
 
-  <div class="figure-box">
-    <img src="uml_class_diagram.svg" alt="Smart Campus Library Services UML Class Diagram">
+  <div class="figure-box full-uml">
+    <img src="uml_class_diagram.svg" alt="Full System UML Class Diagram">
   </div>
-  <div class="figure-caption">
-    <strong>Figure 1:</strong> UML Class Diagram of Smart Campus Library Services showing MVC boundaries, domain model, and all six design patterns.
-  </div>
+  <div class="figure-caption"><strong>Figure 7:</strong> Integrated System UML Class Diagram showing MVC boundaries, domain model, and all six patterns.</div>
 
-  <h2 class="sub-title">5.1 Key Design Quality Attributes &amp; Invalid-Operation Safety</h2>
+  <h2 class="sub-title">5.1 Key Object-Oriented Design Decisions</h2>
   <ul>
-    <li><strong>Dependency Inversion &amp; Loose Coupling:</strong> Every boundary depends on an interface (<code>LibraryView</code>, <code>BorrowingPolicy</code>, <code>LibraryObserver</code>, <code>ItemState</code>, <code>LibraryCommand</code>, <code>CatalogIterator</code>)—never on concrete implementations. Individual per-pattern UML diagrams (<code>01_mvc</code> through <code>06_iterator</code>) are also provided in <code>docs/uml/</code> on GitHub.</li>
-    <li><strong>Clear Ownership (Composition vs. Aggregation):</strong> <code>LibraryService</code> owns <code>LibraryCatalog</code> via <strong>composition</strong> (<code>private final LibraryCatalog</code> created internally), whereas externally created <code>Member</code> and <code>LibraryItem</code> entities use <strong>aggregation</strong>.</li>
-    <li><strong>Push-Model Observer &amp; Zero Dead Code:</strong> <code>LibraryService</code> pushes immutable <code>LibraryEvent</code> DTOs so observers hold zero back-references to the Subject. Every class is actively exercised in <code>ScenarioDemoRunner</code> and verified in <code>LibrarySystemTest</code>.</li>
-    <li><strong>Two-Layer Invalid-Operation Defense:</strong> Policy violations (<code>REFERENCE</code> blocked for students, max concurrent loans exceeded) are rejected via <strong>Strategy</strong>; illegal lifecycle requests (borrowing unavailable/held items, returning available items, reserving available/already-reserved items, unauthorized cancellations, duplicate IDs) are rejected via <strong>State</strong>. Every rejection triggers <code>OPERATION_REJECTED</code> in <code>AuditLogObserver</code> and is excluded from the Command undo stack.</li>
+    <li><strong>Dependency Inversion at Every Boundary:</strong> <code>LibraryController</code> depends on <code>LibraryView</code>, <code>Member</code> depends on <code>BorrowingPolicy</code>, <code>LibraryItem</code> depends on <code>ItemState</code>, <code>LibraryService</code> depends on <code>LibraryObserver</code>, and <code>CommandManager</code> depends on <code>LibraryCommand</code>—zero coupling to concrete implementations.</li>
+    <li><strong>Accurate UML Ownership (Composition vs. Aggregation):</strong> <code>LibraryService</code> creates and exclusively owns <code>private final LibraryCatalog catalog = new LibraryCatalog()</code> (<strong>Composition</strong>, filled diamond), whereas <code>Member</code> and <code>LibraryItem</code> objects are instantiated externally and passed in via <code>registerMember()</code> / <code>addItem()</code> (<strong>Aggregation</strong>, hollow diamond).</li>
+    <li><strong>Encapsulation &amp; Determinism:</strong> Collections use <code>LinkedHashMap</code> for <em>O</em>(1) lookup with deterministic insertion order, getters return <code>Collections.unmodifiableList()</code> to prevent external mutation, and rejected operations roll back sequence counters (<code>loanSequence--</code>) so IDs never leave gaps.</li>
   </ul>
 
   <div class="page-footer">
     <span class="ftr-title">Smart Campus Library Services — Design Report</span>
-    <span class="ftr-page">Page 4</span>
+    <span class="ftr-page">Page 6 of 10</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 5: HOW TO RUN, DEMO SEQUENCE & CONTRIBUTIONS ==================== -->
+<!-- ==================== PAGE 7: TRACEABILITY, WALKTHROUGH & INVALID CASES ==================== -->
 <section class="page content-page">
   <div class="page-header">
     <div class="hdr-left">
@@ -618,66 +436,248 @@
     <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
   </div>
 
-  <h1 class="section-title">6. Repository, Build, Execution &amp; Verification Guide</h1>
-  <p>
-    Full source code, NetBeans config, interactive console app, 6 individual pattern UMLs, and automated tests are hosted at <a href="https://github.com/EslamWaleed79/SmartCampusLibrary" style="color:#0B5F9F;"><strong>github.com/EslamWaleed79/SmartCampusLibrary</strong></a> (Java 8+ compatible; verified on <strong>JDK 24.0.2</strong>, zero external dependencies).
-  </p>
+  <h1 class="section-title">6. Pattern Traceability, Runtime Walkthrough &amp; Validation</h1>
 
-  <pre class="code-block">git clone https://github.com/EslamWaleed79/SmartCampusLibrary.git &amp;&amp; cd SmartCampusLibrary
-# NetBeans: File -&gt; Open Project -&gt; SmartCampusLibrary -&gt; Press F6 -&gt; Option 1 (Full 6-Pattern Demo)
-# CLI Compile &amp; Run Full Reproducible Demo (or omit --demo for interactive menu):
-javac -encoding UTF-8 -d build/classes src/library/*.java src/library/*/*.java
-java -cp build/classes library.Main --demo
-# Run Automated Verification Suite (26/26 assertions passing across all 6 patterns):
-javac -encoding UTF-8 -cp build/classes -d build/test/classes test/library/LibrarySystemTest.java
-java -cp "build/classes;build/test/classes" library.LibrarySystemTest</pre>
-
-  <h2 class="sub-title">6.1 Reproducible 6-Step Demonstration Sequence</h2>
-  <div class="table-caption">Table 2: Exact Sequence Executed by <code>Main --demo</code> (<code>ScenarioDemoRunner</code>)</div>
+  <div class="table-caption">Table 2: Mapping of All Six Design Patterns &amp; GoF Roles to Concrete Classes</div>
   <table class="asu-table">
     <thead>
       <tr>
-        <th style="width:10%;">Step</th>
-        <th style="width:22%;">Patterns Exercised</th>
-        <th style="width:68%;">Executed Operations &amp; Expected Observable Result</th>
+        <th style="width:14%;">Pattern</th>
+        <th style="width:23%;">GoF / Architectural Role</th>
+        <th style="width:41%;">Concrete Interface / Class</th>
+        <th style="width:22%;">Package</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Step 1</strong></td><td>MVC</td><td>Register 3 members (<code>M101</code>, <code>M102</code>, <code>M201</code>) and add 4 catalog items (<code>BK-01</code>, <code>BK-02</code>, <code>RF-01</code>, <code>JR-01</code>) via <code>LibraryController</code> &amp; <code>ConsoleLibraryView</code>.</td></tr>
-      <tr><td><strong>Step 2</strong></td><td>Iterator</td><td>Query catalog using <code>KeywordSearchIterator("Design")</code> and <code>ItemTypeIterator(REFERENCE)</code> without exposing internal storage.</td></tr>
-      <tr><td><strong>Step 3</strong></td><td>Strategy, Command</td><td><code>M101</code> borrows <code>BK-01</code> (14d); <code>M101</code> rejected on <code>RF-01</code>; <code>M201</code> borrows <code>RF-01</code> (30d); return <code>BK-01</code>, swap <code>M101</code> to <code>ShortTermExamPolicy</code>, re-borrow <code>BK-01</code> (3d).</td></tr>
-      <tr><td><strong>Step 4</strong></td><td>State</td><td>Reject invalid borrow (<code>BK-01</code>), invalid return (<code>BK-02</code>), invalid reserve (<code>BK-02</code>); <code>M102</code> reserves <code>BK-01</code>; <code>M101</code> returns &rarr; <code>RESERVED (HOLD)</code>; reject <code>M201</code>; <code>M102</code> picks up &rarr; <code>BORROWED</code>.</td></tr>
-      <tr><td><strong>Step 5</strong></td><td>Command (Undo)</td><td><code>M201</code> reserves <code>BK-01</code>, cancels via <code>CancelReservationCommand</code>, then <code>CommandManager.undoLastCommand()</code> restores the reservation.</td></tr>
-      <tr><td><strong>Step 6</strong></td><td>Iterator, Observer</td><td>Display full &amp; available catalogs, active loans/reservations, <code>MemberNotificationObserver</code> (including <code>[PICKUP ALERT -&gt; M102]</code>), <code>AuditLogObserver</code>, and command history.</td></tr>
+      <tr><td><strong>1. MVC</strong></td><td>Model / View / Controller</td><td><code>LibraryService</code>, <code>LibraryCatalog</code>, <code>LibraryItem</code>, <code>Member</code>, <code>Loan</code>, <code>Reservation</code> / <code>LibraryView</code>, <code>ConsoleLibraryView</code> / <code>LibraryController</code></td><td><code>library.model</code>, <code>.view</code>, <code>.controller</code></td></tr>
+      <tr><td><strong>2. Strategy</strong></td><td>Context / Strategy / Concrete</td><td><code>Member</code> / <code>BorrowingPolicy</code> / <code>StudentBorrowingPolicy</code>, <code>FacultyBorrowingPolicy</code>, <code>ShortTermExamPolicy</code></td><td><code>library.model</code>, <code>library.strategy</code></td></tr>
+      <tr><td><strong>3. Observer</strong></td><td>Subject / Observer / Concrete / DTO</td><td><code>LibraryEventPublisher</code>, <code>LibraryService</code> / <code>LibraryObserver</code> / <code>MemberNotificationObserver</code>, <code>AuditLogObserver</code> / <code>LibraryEvent</code></td><td><code>library.observer</code>, <code>library.model</code></td></tr>
+      <tr><td><strong>4. State</strong></td><td>Context / State / Concrete</td><td><code>LibraryItem</code> / <code>ItemState</code> / <code>AvailableState</code>, <code>BorrowedState</code>, <code>ReservedState</code></td><td><code>library.model</code>, <code>library.state</code></td></tr>
+      <tr><td><strong>5. Command</strong></td><td>Invoker / Command / Concrete / Receiver</td><td><code>CommandManager</code> / <code>LibraryCommand</code> / <code>Borrow-</code>, <code>Return-</code>, <code>Reserve-</code>, <code>CancelReservationCommand</code> / <code>LibraryService</code></td><td><code>library.command</code>, <code>library.model</code></td></tr>
+      <tr><td><strong>6. Iterator</strong></td><td>Aggregate / Iterator / Concrete</td><td><code>LibraryCatalog</code> / <code>CatalogIterator</code> / <code>AllItems-</code>, <code>AvailableItems-</code>, <code>ItemType-</code>, <code>KeywordSearchIterator</code></td><td><code>library.model</code>, <code>library.iterator</code></td></tr>
     </tbody>
   </table>
 
-  <h1 class="section-title spaced">7. Team Member Contributions</h1>
-  <div class="table-caption">Table 3: Individual Responsibilities (All Members Prepared to Explain Full System)</div>
-  <table class="asu-table">
-    <thead>
-      <tr>
-        <th style="width:28%;">Student Name</th>
-        <th style="width:13%;">Student ID</th>
-        <th style="width:59%;">Primary Implementation &amp; Documentation Responsibilities</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Ahmed Hossam Ahmed</strong></td><td><code>2300043</code></td><td>Domain entities (<code>LibraryItem</code>, <code>Loan</code>, <code>Reservation</code>, enums) &amp; <strong>State</strong> pattern (<code>ItemState</code>, <code>AvailableState</code>, <code>BorrowedState</code>, <code>ReservedState</code>).</td></tr>
-      <tr><td><strong>Eslam Waleed Ebrahim</strong></td><td><code>2300022</code></td><td><strong>Strategy</strong> pattern (<code>BorrowingPolicy</code>, <code>Student-</code>, <code>Faculty-</code>, <code>ShortTermExamPolicy</code>), <code>Member</code> context &amp; policy enforcement in <code>LibraryService</code>.</td></tr>
-      <tr><td><strong>Omar Sherif Hussien</strong></td><td><code>2300212</code></td><td><strong>Observer</strong> pattern (<code>LibraryEventPublisher</code>, <code>LibraryObserver</code>, <code>LibraryEvent</code>, <code>MemberNotificationObserver</code>, <code>AuditLogObserver</code>) &amp; event hooks.</td></tr>
-      <tr><td><strong>Ibrahim Hussein Mohamed</strong></td><td><code>2300028</code></td><td><strong>Command</strong> pattern (<code>LibraryCommand</code>, 4 concrete commands, <code>CommandManager</code> undo) &amp; <strong>Iterator</strong> pattern (<code>CatalogIterator</code>, 4 iterators, <code>LibraryCatalog</code>).</td></tr>
-      <tr><td><strong>Fady Raouf Samir</strong></td><td><code>2300408</code></td><td><strong>MVC</strong> layer (<code>LibraryView</code>, <code>ConsoleLibraryView</code>, <code>LibraryController</code>), <code>Main</code>, <code>ScenarioDemoRunner</code> &amp; <code>LibrarySystemTest</code>.</td></tr>
-    </tbody>
-  </table>
+  <h2 class="sub-title">6.1 End-to-End Runtime Collaboration (All 6 Patterns in One Flow)</h2>
+  <ol>
+    <li><strong>MVC:</strong> <code>LibraryController.returnItem("BK-01")</code> receives the request and stays decoupled from business internals.</li>
+    <li><strong>Command:</strong> Controller wraps it in <code>ReturnItemCommand</code> and executes it via <code>CommandManager</code> (pushed to <code>undoStack</code> on success).</li>
+    <li><strong>State:</strong> <code>LibraryService.returnItem()</code> delegates to <code>BorrowedState.returnItem()</code>, which detects <code>M102</code>'s active reservation and transitions <code>BK-01</code> to <code>ReservedState</code> (<code>RESERVED (HOLD)</code>).</li>
+    <li><strong>Observer (Push):</strong> <code>LibraryService</code> pushes <code>ITEM_RETURNED</code> and <code>RESERVED_ITEM_READY</code>; <code>MemberNotificationObserver</code> emits <code>[PICKUP ALERT -&gt; M102]</code> while <code>AuditLogObserver</code> logs timestamped audit entries.</li>
+    <li><strong>Strategy:</strong> When <code>M102</code> picks up <code>BK-01</code>, <code>LibraryService</code> validates <code>M102</code>'s <code>BorrowingPolicy</code> (item type, loan limit, due date) before <code>ReservedState.borrow()</code> confirms ownership and transitions to <code>BorrowedState</code>.</li>
+    <li><strong>Iterator:</strong> <code>LibraryController</code> renders the updated catalog by passing a <code>CatalogIterator</code> to <code>LibraryView.showCatalog()</code>.</li>
+  </ol>
 
-  <div class="asu-note" style="margin-top:2mm; padding:1.6mm 2.6mm; font-size:8.4pt;">
-    <strong>Verified Execution Evidence:</strong> <code>LibrarySystemTest</code> passes <strong>26 / 26 assertions</strong> (Strategy policies &amp; runtime swap, State transitions &amp; invalid rejections, Push Observer pickup alerts &amp; audit log, Command execution &amp; undo rollback, and all 4 Catalog Iterators).
+  <div class="asu-note">
+    <strong>Why Every Role Matters in This Trace:</strong> Notice that not a single class breaks its boundary—<code>LibraryController</code> never touches <code>ItemState</code>, <code>CommandManager</code> never knows library rules, <code>LibraryService</code> never prints to the console, and neither <code>LibraryObserver</code> pulls state back from <code>LibraryService</code>.
   </div>
 
   <div class="page-footer">
     <span class="ftr-title">Smart Campus Library Services — Design Report</span>
-    <span class="ftr-page">Page 5</span>
+    <span class="ftr-page">Page 7 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: INVALID CASES & AUTOMATED TESTS ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">7. Invalid-Operation Defense &amp; Automated Verification</h1>
+
+  <h2 class="sub-title">7.1 Invalid Operation &amp; Edge-Case Handling Matrix</h2>
+  <div class="table-caption">Table 3: Two-Layer Defense Against Invalid Operations (Zero State Corruption)</div>
+  <table class="asu-table">
+    <thead>
+      <tr>
+        <th style="width:32%;">Invalid Operation Attempted</th>
+        <th style="width:24%;">Guard Layer &amp; Class</th>
+        <th style="width:44%;">System Reaction &amp; Audit Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Student borrows <code>REFERENCE</code> item</td><td>Strategy (<code>StudentBorrowingPolicy</code>)</td><td>Rejected in <code>LibraryService.borrowItem()</code>; <code>OPERATION_REJECTED</code> audited.</td></tr>
+      <tr><td>Member exceeds max concurrent loans</td><td>Strategy (<code>ShortTermExamPolicy</code>)</td><td>Rejected when <code>activeLoanCount &gt;= maxLoans</code>; <code>CommandResult.fail</code> returned.</td></tr>
+      <tr><td>Borrow an already <code>BORROWED</code> item</td><td>State (<code>BorrowedState</code>)</td><td>Throws <code>IllegalStateException</code> naming current borrower; sequence rolled back.</td></tr>
+      <tr><td>Return an <code>AVAILABLE</code> / <code>RESERVED</code> item</td><td>State (<code>AvailableState</code>/<code>ReservedState</code>)</td><td>Rejected cleanly ("not currently on loan"); state unchanged.</td></tr>
+      <tr><td>Reserve an <code>AVAILABLE</code> item</td><td>State (<code>AvailableState</code>)</td><td>Rejected cleanly ("borrow directly instead"); reservation counter rolled back.</td></tr>
+      <tr><td>Non-reserver borrows <code>RESERVED</code> item</td><td>State (<code>ReservedState</code>)</td><td>Rejected cleanly ("reserved on hold for M102"); hold remains protected.</td></tr>
+      <tr><td>Duplicate member/item ID or unknown ID</td><td>Model (<code>LibraryService</code>/<code>Catalog</code>)</td><td>Throws <code>IllegalArgumentException</code>; logged as <code>OPERATION_REJECTED</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">7.2 Automated Verification Suite (<code>LibrarySystemTest</code> — 26/26 Passing)</h2>
+  <p>
+    <code>test/library/LibrarySystemTest.java</code> executes <strong>26 self-contained assertions</strong> (zero external JUnit JARs required) verifying all six patterns, normal workflows, undo rollbacks, and invalid edge cases.
+  </p>
+
+  <div class="table-caption">Table 4: Automated Test Suite Coverage Summary (26 Passed, 0 Failed)</div>
+  <table class="asu-table">
+    <thead>
+      <tr>
+        <th style="width:30%;">Test Method</th>
+        <th style="width:12%;">Assertions</th>
+        <th style="width:58%;">Verified Behaviors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>testStrategyPoliciesAndRuntimeSwap()</code></td><td><strong>5 / 5</strong> PASS</td><td>Student 14-day due date, student <code>REFERENCE</code> rejection, faculty 30-day <code>REFERENCE</code> borrow, runtime swap to <code>ShortTermExamPolicy</code> (3d), and max-1 loan limit enforcement.</td></tr>
+      <tr><td><code>testStateTransitionsAndInvalidOperations()</code></td><td><strong>7 / 7</strong> PASS</td><td>Rejecting return/reserve on <code>AVAILABLE</code>, borrow &rarr; <code>BORROWED</code>, rejecting double borrow, reserve + return &rarr; <code>RESERVED (HOLD)</code>, rejecting non-reserver pickup, and reserver pickup &rarr; <code>BORROWED</code>.</td></tr>
+      <tr><td><code>testObserverNotificationsAndAuditLog()</code></td><td><strong>2 / 2</strong> PASS</td><td><code>MemberNotificationObserver</code> delivers targeted <code>[PICKUP ALERT]</code> to reserving member <code>M2</code>; <code>AuditLogObserver</code> records all circulation events with timestamps.</td></tr>
+      <tr><td><code>testCommandExecutionAndUndo()</code></td><td><strong>8 / 8</strong> PASS</td><td><code>BorrowItemCommand</code> + undo back to <code>AVAILABLE</code>, <code>ReserveItemCommand</code> + <code>CancelReservationCommand</code> + undo restoring reservation, and <code>ReturnItemCommand</code> + undo back to <code>BORROWED</code>.</td></tr>
+      <tr><td><code>testCatalogIterators()</code></td><td><strong>4 / 4</strong> PASS</td><td>Exact counts for <code>AllItemsIterator</code> (4), <code>AvailableItemsIterator</code> (3), <code>ItemTypeIterator(REFERENCE)</code> (1), and <code>KeywordSearchIterator("Clean")</code> (1).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 8 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 9: BUILD, RUN & LIVE DEMO OUTPUT ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">8. Build, Run Guide &amp; Reproducible Demo Verification</h1>
+  <p>
+    The full NetBeans project is hosted at <a href="https://github.com/EslamWaleed79/SmartCampusLibrary" style="color:#0B5F9F;"><strong>https://github.com/EslamWaleed79/SmartCampusLibrary</strong></a> (Java 8+ compatible; compiled and verified on <strong>JDK 24.0.2</strong> with zero external dependencies).
+  </p>
+
+  <pre class="code-block">git clone https://github.com/EslamWaleed79/SmartCampusLibrary.git &amp;&amp; cd SmartCampusLibrary
+# NetBeans: File -&gt; Open Project -&gt; SmartCampusLibrary -&gt; Press F6 -&gt; Option 1 (Full 6-Pattern Demo)
+# CLI Compile &amp; Run Reproducible Demo (omit --demo for 17-option interactive menu):
+javac -encoding UTF-8 -d build/classes src/library/*.java src/library/*/*.java
+java -cp build/classes library.Main --demo
+# Compile &amp; Run Automated Verification Suite (26 assertions):
+javac -encoding UTF-8 -cp build/classes -d build/test/classes test/library/LibrarySystemTest.java
+java -cp "build/classes;build/test/classes" library.LibrarySystemTest</pre>
+
+  <div class="table-caption">Table 5: Exact 6-Step Sequence Exercised by <code>library.Main --demo</code> (<code>ScenarioDemoRunner</code>)</div>
+  <table class="asu-table">
+    <thead>
+      <tr><th style="width:10%;">Step</th><th style="width:21%;">Patterns Exercised</th><th style="width:69%;">Executed Operations &amp; Expected Observable Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Step 1</strong></td><td>MVC</td><td>Registers 3 members (<code>M101</code>, <code>M102</code>, <code>M201</code>) and 4 items (<code>BK-01</code>, <code>BK-02</code>, <code>RF-01</code>, <code>JR-01</code>) through <code>LibraryController</code> and renders via <code>ConsoleLibraryView</code>.</td></tr>
+      <tr><td><strong>Step 2</strong></td><td>Iterator</td><td>Filters catalog with <code>KeywordSearchIterator("Design")</code> and <code>ItemTypeIterator(REFERENCE)</code> without exposing internal map storage.</td></tr>
+      <tr><td><strong>Step 3</strong></td><td>Strategy, Command</td><td><code>M101</code> borrows <code>BK-01</code> (14d); <code>M101</code> rejected on <code>RF-01</code>; <code>M201</code> borrows <code>RF-01</code> (30d); return <code>BK-01</code>, swap <code>M101</code> to <code>ShortTermExamPolicy</code>, re-borrow <code>BK-01</code> (3d).</td></tr>
+      <tr><td><strong>Step 4</strong></td><td>State</td><td>Rejects invalid borrow (<code>BK-01</code>), invalid return (<code>BK-02</code>), invalid reserve (<code>BK-02</code>); <code>M102</code> reserves <code>BK-01</code>; <code>M101</code> returns &rarr; <code>RESERVED (HOLD)</code>; rejects <code>M201</code>; <code>M102</code> picks up &rarr; <code>BORROWED</code>.</td></tr>
+      <tr><td><strong>Step 5</strong></td><td>Command (Undo)</td><td><code>M201</code> reserves <code>BK-01</code>, cancels via <code>CancelReservationCommand</code>, then <code>CommandManager.undoLastCommand()</code> restores the reservation cleanly.</td></tr>
+      <tr><td><strong>Step 6</strong></td><td>Iterator, Observer</td><td>Prints full &amp; available catalogs, active loans/reservations, <code>MemberNotificationObserver</code> notices, <code>AuditLogObserver</code> log, and command history.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">8.1 Verified Live Console Output Excerpt (<code>Main --demo</code>)</h2>
+  <pre class="console-out">[OK]    Borrowed successfully -&gt; LN-001 | M101 (Sara Ahmed) | BK-01 | Due: +14d [Student Policy]
+[ERROR] Borrow rejected: Sara Ahmed's policy does not permit borrowing Reference Material items.
+[OK]    Borrowed successfully -&gt; LN-002 | M201 (Dr. Mona)   | RF-01 | Due: +30d [Faculty Policy]
+[OK]    Updated policy for M101 -&gt; Short-Term Exam Policy (3 days, max 1 loan, no Reference items)
+[OK]    Borrowed successfully -&gt; LN-003 | M101 (Sara Ahmed) | BK-01 | Due: +3d  [Short-Term Exam Policy]
+[ERROR] Cannot borrow item BK-01 (Design Patterns (GoF)): currently on loan to M101.
+[OK]    Reserved successfully -&gt; RS-001 | M102 (Omar Hassan) | BK-01 | Status: ACTIVE
+[OK]    Returned item BK-01 (Design Patterns (GoF)) -&gt; State: RESERVED (HOLD)
+[ERROR] Cannot borrow item BK-01: item is reserved on hold for member M102.
+[OK]    [UNDO] Restored reservation RS-002 for item BK-01.
+
+--- Observer 1: MemberNotificationObserver (Excerpt) ---
+[PICKUP ALERT -&gt; M102] Your reserved item is ready for pickup: 'Design Patterns (GoF)' (BK-01)...
+--- Observer 2: AuditLogObserver (Excerpt) ---
+[2026-12-16 20:20:17] ITEM_RETURNED       | member=M101 | item=BK-01 | New item state: RESERVED (HOLD)
+[2026-12-16 20:20:17] RESERVED_ITEM_READY | member=M102 | item=BK-01 | Held for Omar Hassan (RS-001)
+[2026-12-16 20:20:17] COMMAND_UNDONE      | member=M201 | item=BK-01 | Restored cancelled reservation RS-002</pre>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 9 of 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 10: TEAM CONTRIBUTIONS & CONCLUSION ==================== -->
+<section class="page content-page">
+  <div class="page-header">
+    <div class="hdr-left">
+      <div class="hdr-uni">Ain Shams University | Faculty of Engineering</div>
+      Computer and Systems Engineering Department<br>
+      CSE336s Software Design Patterns | Fall 2026
+    </div>
+    <img src="assets/asu_eng_logo.png" class="hdr-logo" alt="ASU-ENG Logo">
+  </div>
+
+  <h1 class="section-title">9. Team Member Contributions &amp; GitHub Ownership</h1>
+  <p>
+    Development was divided evenly across all five team members using non-overlapping GitHub commits on the shared <code>main</code> branch. Every team member has reviewed and understands the full architecture, UML relationships, design trade-offs, and runtime behavior of all six patterns.
+  </p>
+
+  <div class="table-caption">Table 6: Individual Contributions &amp; Package Ownership</div>
+  <table class="asu-table">
+    <thead>
+      <tr>
+        <th style="width:24%;">Student Name</th>
+        <th style="width:11%;">Student ID</th>
+        <th style="width:17%;">Pattern(s)</th>
+        <th style="width:48%;">Owned Packages, Concrete Classes &amp; Responsibilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ahmed Hossam Ahmed</strong></td>
+        <td><code>2300043</code></td>
+        <td><strong>State</strong></td>
+        <td>Domain entities (<code>LibraryItem</code>, <code>Loan</code>, <code>Reservation</code>, <code>ItemType</code>, <code>MemberCategory</code>) &amp; <code>library.state.*</code> (<code>ItemState</code>, <code>AvailableState</code>, <code>BorrowedState</code>, <code>ReservedState</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Eslam Waleed Ebrahim</strong></td>
+        <td><code>2300022</code></td>
+        <td><strong>Strategy</strong> &amp; Core Service</td>
+        <td><code>library.strategy.*</code> (<code>BorrowingPolicy</code>, <code>Student-</code>, <code>Faculty-</code>, <code>ShortTermExamPolicy</code>), <code>Member</code> context, <code>LibraryService</code> hub &amp; GitHub repository coordination.</td>
+      </tr>
+      <tr>
+        <td><strong>Omar Sherif Hussien</strong></td>
+        <td><code>2300212</code></td>
+        <td><strong>Observer</strong></td>
+        <td><code>library.observer.*</code> (<code>LibraryEventPublisher</code>, <code>LibraryObserver</code>, <code>LibraryEvent</code>, <code>LibraryEventType</code>, <code>MemberNotificationObserver</code>, <code>AuditLogObserver</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Ibrahim Hussein Mohamed</strong></td>
+        <td><code>2300028</code></td>
+        <td><strong>Command</strong> &amp; <strong>Iterator</strong></td>
+        <td><code>library.command.*</code> (<code>LibraryCommand</code>, <code>CommandResult</code>, <code>CommandManager</code>, 4 concrete commands), <code>library.iterator.*</code> (4 iterators) &amp; <code>LibraryCatalog</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Fady Raouf Samir</strong></td>
+        <td><code>2300408</code></td>
+        <td><strong>MVC</strong> &amp; Integration</td>
+        <td><code>library.view.*</code> (<code>LibraryView</code>, <code>ConsoleLibraryView</code>), <code>library.controller.*</code> (<code>LibraryController</code>), <code>Main</code>, <code>ScenarioDemoRunner</code>, <code>LibrarySystemTest</code> &amp; NetBeans configuration.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1 class="section-title spaced">10. Conclusion &amp; Repository Deliverables</h1>
+  <p>
+    Smart Campus Library Services demonstrates how six well-chosen design patterns—<strong>MVC</strong>, <strong>Strategy</strong>, <strong>Observer (Push)</strong>, <strong>State</strong>, <strong>Command</strong>, and <strong>Iterator</strong>—work together naturally to solve concrete modularity, extensibility, lifecycle-safety, and testability challenges in a real campus circulation domain. Rather than adding superficial complexity, each pattern enforces a clean interface boundary, eliminates fragile conditional chains, and enables independent verification across all 26 automated tests.
+  </p>
+
+  <div class="asu-note">
+    <strong>Complete Deliverables on GitHub:</strong> All 40 Java source and test files, Apache NetBeans configuration (<code>nbproject/</code>, <code>build.xml</code>), full-system and 6 individual per-pattern UML diagrams (<code>docs/uml/</code>), <code>README.md</code>, and this report are publicly available at <a href="https://github.com/EslamWaleed79/SmartCampusLibrary" style="color:#7C5B00;"><strong>https://github.com/EslamWaleed79/SmartCampusLibrary</strong></a>.
+  </div>
+
+  <div class="page-footer">
+    <span class="ftr-title">Smart Campus Library Services — Design Report</span>
+    <span class="ftr-page">Page 10 of 10</span>
   </div>
 </section>
 
